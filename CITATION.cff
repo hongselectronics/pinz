@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use pinz, please cite it as below."
+title: "pinz: supply-pin impedance models of CMOS ICs"
+abstract: >-
+  Supply-pin (VDD-VSS) impedance models of CMOS ICs, from test fixture and package to
+  transistor level, with ngspice and scikit-rf, a cross-platform GUI, and tools for
+  comparing models with vector-network-analyzer measurements, for impedance-spectroscopy
+  screening of counterfeit, reclaimed and stressed parts.
+type: software
+authors:
+  - family-names: Hong
+    given-names: Jeremy
+    affiliation: Wright State University
+version: 0.2.0
+date-released: "2026-12-13"
+license: MIT
+repository-code: "https://github.com/hongselectronics/pinz"
+keywords:
+  - impedance spectroscopy
+  - vector network analyzer
+  - counterfeit integrated circuits
+  - hardware security
+  - ngspice
+  - scikit-rf

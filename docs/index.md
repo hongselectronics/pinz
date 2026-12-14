@@ -1,6 +1,6 @@
 # pinz
 
-<p align="center"><img src="img/pinz_128.png" width="96" alt="pinz icon"></p>
+![pinz: supply-pin impedance models of CMOS ICs](img/banner.png)
 
 **pinz** models the impedance a vector network analyzer sees when it drives the
 **VDD supply pin** of a CMOS IC through a bias tee and a test fixture, and
