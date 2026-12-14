@@ -233,7 +233,7 @@ def run_all(out_dir=None, echo=print, include_spice=True):
 
         # KAT-10s: the same for the bundled SKY130 diodes. The hand calculation reads cj, mj,
         # pb, cjsw, mjsw, php and the corner multipliers from the model files and works in SI
-        # units, so it also checks pinz's area x1e12 / pj x1e6 convention for SKY130 diodes.
+        # units, so it also checks the um^2 / um units pinz uses for SKY130 diodes.
         worst_s = 0.0
         for dname, pk, states in (("74HC00", "SOIC-14", ("00", "11")), ("74HC04", "SOIC-14", ("0", "1"))):
             q = _pr(device=dname, package=packages.get(pk), models="sky130")
@@ -245,11 +245,11 @@ def run_all(out_dir=None, echo=print, include_spice=True):
                     worst_s = max(worst_s, abs(fit.c_eff(fd, zd, 1e6) /
                                                analytic.c_lf_diode_only_sky130(p, q.package, q.dev, vdd, st) - 1))
         R.check("KAT-10s", "SKY130: C_eff(1 MHz) ngspice vs hand calc from the model files, diode-only die",
-                worst_s, 5e-3, note="checks the um / area x1e12 / pj x1e6 SKY130 conventions")
+                worst_s, 5e-3, note="checks the um^2 / um diode units for SKY130")
 
         # KAT-10r: the full SKY130 die (transistors too) gives the same Z whether the AC sweep
-        # follows an operating point (pinz's op -> reset -> ac) or runs alone. Without the
-        # 'reset', ngspice applied '.option scale' twice in the second analysis.
+        # follows an operating point (pinz's op -> reset -> ac) or runs alone; guards against
+        # any state carried from the first analysis into the second (as '.option scale' did).
         q = _pr(models="sky130")
         net = q.netlist_second("kat10r_a", 5.0, "01", with_fixture=False)
         i0, i1 = net.index("\nop\n"), net.index("reset\n")
@@ -257,7 +257,7 @@ def run_all(out_dir=None, echo=print, include_spice=True):
         fa, za, _ = spice.run(net, "kat10r_a", run)
         fb, zb, _ = spice.run(alone, "kat10r_b", run)
         R.check("KAT-10r", "SKY130 full die: Z after op -> reset -> ac equals a single AC-only run",
-                rel(za, zb), 1e-9, note="guards against ngspice re-applying .option scale")
+                rel(za, zb), 1e-9, note="op -> ac state carry-over")
 
     if include_spice:
         # KAT-16: every device template implements its logic function (DC truth table)

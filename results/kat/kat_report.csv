@@ -29,9 +29,9 @@ KAT-8c,reduced chi-square of that fit (expect ~1),diagnostic,1.001e+00,-,INFO,
 KAT-9SOI,"fit recovers series totals (C, L_s, R_s, C_p), SOIC-14",max rel. error,8.000e-09,1.0e-04,PASS,
 KAT-9BGA,"fit recovers series totals (C, L_s, R_s, C_p), BGA-64",max rel. error,8.000e-09,1.0e-04,PASS,
 KAT-10,"C_eff(1 MHz) ngspice vs hand calc, diode-only die (2 devices, 2 packages, 3 V_DD)",max rel. error,1.014e-05,5.0e-03,PASS,Cj = Cj0/(1+V/Vj)^m summed element by element
-KAT-10s,"SKY130: C_eff(1 MHz) ngspice vs hand calc from the model files, diode-only die",max rel. error,4.826e+04,5.0e-03,FAIL,checks the um / area x1e12 / pj x1e6 SKY130 conventions
-KAT-10r,SKY130 full die: Z after op -> reset -> ac equals a single AC-only run,max rel. error,0.000e+00,1.0e-09,PASS,guards against ngspice re-applying .option scale
-KAT-16,"DC truth tables: every device, all bundled model sets (generic, GF180, SKY130), every state (372 outputs)",wrong outputs,9.100e+01,0.0e+00,FAIL,74HC00/sky130/00/pin3=0.05V; 74HC00/sky130/00/pin6=0.05V; 74HC00/sky130/00/pin8=0.05V; 74HC00/sky130/00/pin11=0.05V; 74HC00/sky130/01/pin3=0.11V; 74HC00/sky130/01/pin6=0.11V
+KAT-10s,"SKY130: C_eff(1 MHz) ngspice vs hand calc from the model files, diode-only die",max rel. error,4.872e-06,5.0e-03,PASS,checks the um^2 / um diode units for SKY130
+KAT-10r,SKY130 full die: Z after op -> reset -> ac equals a single AC-only run,max rel. error,0.000e+00,1.0e-09,PASS,op -> ac state carry-over
+KAT-16,"DC truth tables: every device, all bundled model sets (generic, GF180, SKY130), every state (372 outputs)",wrong outputs,0.000e+00,0.0e+00,PASS,
 KAT-11,"junction-law fit C(V) recovers C_fix, C_j0, V_j, m (1.5-6 V)",max rel. error,1.926e-13,1.0e-03,PASS,
 KAT-12a,bias-tee residual with identical cal/meas DC-port termination,max rel. error,6.734e-13,1.0e-09,PASS,
 KAT-12b,"residual, open at cal vs JS220 1111 ohm at meas: max |dZ|/|Z|",diagnostic,9.999e-01,-,INFO,placeholder bias-tee values; measure in TP-1

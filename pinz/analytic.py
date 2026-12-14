@@ -124,8 +124,8 @@ def sky130_junctions():
         def mult(key):                             # cj = 'value*1e-12*<mult param>'
             m = re.search(rf"\+\s*{key}\s*=\s*'[0-9.eE+-]+\*[0-9.eE+-]+\*(\w+)'", s)
             return params[m.group(1)] if m else 1.0
-        # the '*1e-12' / '*1e-6' factors in the files pair with the area x1e12 / pj x1e6
-        # convention and cancel in SI units
+        # cj = 'value*1e-12*mult' is F per um^2 written as F/m^2 x 1e-12 (likewise cjsw per
+        # um): the leading value is the SI number
         out[kind] = (num("cj") * mult("cj"), num("mj"), num("pb"),
                      num("cjsw") * mult("cjsw"), num("mjsw"), num("php"))
     return out

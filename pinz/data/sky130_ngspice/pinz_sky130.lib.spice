@@ -2,9 +2,13 @@
 * typical corner of the 5 V transistors (nfet_g5v0d10v5, pfet_g5v0d10v5) and the junction
 * diodes pinz uses (n-well/p-sub ps2nw, n+/p-well pw2nd_05v5, p+/n-well pd2nw_05v5).
 * Files are unmodified copies from google/skywater-pdk-libs-sky130_fd_pr; only this
-* index file is new. Geometry is in micrometres (.option scale=1.0u, as in the PDK).
+* index file is new. Unlike the PDK's own sky130.lib.spice, this file does NOT set
+* '.option scale=1.0u': ngspice versions handle that option differently (it was reset
+* or applied twice in pinz's op + ac runs), so pinz gives transistor geometry in metres.
+* With the PDK's typical-corner switches (*_slope_spectre = 0) the subcircuit
+* expressions that use l and w drop out, so metres are safe. Diode area is in um^2
+* and perimeter in um, which pairs with the per-um^2 junction parameters.
 .lib tt
-.option scale=1.0u
 .param sky130_fd_pr__pfet_01v8__ajunction_mult = 9.9626e-1 sky130_fd_pr__pfet_01v8__pjunction_mult = 1.0009e+0
 .include "lod.spice"
 .include "nonfet.spice"

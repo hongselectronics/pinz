@@ -30,15 +30,16 @@ interpolated in log f onto the VNA grid. Python then adds the lossy feed and lau
 | `sky130` | `sky130_fd_pr__nfet_g5v0d10v5`, `pfet_g5v0d10v5` (5 V oxide) | `parasitic__diode_ps2nw`, `diode_pw2nd_05v5`, `diode_pd2nw_05v5` | 5.5 V | SKY130 PDK typical corner, bundled subset, Apache-2.0 |
 | `custom` | your files | your files | set in the dialog | *Measure > Custom device models* |
 
-**SKY130 conventions.** The PDK sets `.option scale=1.0u`, so pinz writes SKY130
-transistor geometry in µm and µm², and its diode models take area in µm² × 10¹²
-and perimeter in µm × 10⁶. Two ngspice behaviours had to be handled: a
-control-section `option` command resets the scale, and a second analysis in the
-same run applies it again. pinz therefore sets options as cards and runs
-`reset` between the operating point and the AC sweep. KAT-10s compares SKY130
-junction capacitance with a hand calculation from the model files, and KAT-10r
-checks that the AC result is the same with or without the preceding operating
-point.
+**SKY130 conventions.** The PDK's own library sets `.option scale=1.0u`, but
+ngspice versions handle that option differently: 42 reset it on an `option`
+command and applied it twice in a second analysis, while 45–47 scale differently
+again. pinz's index file (`pinz_sky130.lib.spice`) therefore leaves the scale out.
+Transistor geometry is written in metres, as for GF180. That is safe because the
+subcircuit expressions that use `l` and `w` are switched off in the typical corner.
+Diodes take area in µm² and perimeter in µm, which pairs with their per-µm²
+parameters. KAT-10s compares SKY130 junction capacitance with a hand calculation
+from the model files, KAT-16 checks every device's logic levels, and KAT-10r checks
+that the AC result is the same with or without a preceding operating point.
 
 **Which set to use.** None of them describes a 74HC part. The open PDKs give
 physically consistent transistors and junctions from real processes; the

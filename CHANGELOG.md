@@ -14,8 +14,13 @@ All outputs remain SIMULATED with assumed parameters until TP-1/TP-2 data calibr
 
 ### Fixed
 - ngspice runs now set options as netlist cards and `reset` between the operating point and the AC
-  sweep. With a PDK that uses `.option scale` (SKY130), ngspice otherwise reset the scale or applied it
-  twice, shrinking every junction and transistor. Results for the generic and GF180 sets are unchanged.
+  sweep, so nothing carries over from the first analysis. Results for the generic and GF180 sets are
+  unchanged.
+
+### Notes
+- The SKY130 subset does not use the PDK's `.option scale=1.0u`, whose handling differs between ngspice
+  versions (42 vs 45–47): transistor geometry is in metres, diode area in um^2 and perimeter in um.
+  Verified with ngspice 42 and 47.
 - fig3 (V_DD sweep) is legible with three model sets.
 
 ## 0.2.2 (2026-12-13)
