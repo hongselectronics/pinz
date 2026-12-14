@@ -31,9 +31,10 @@ jobs:
         shell: bash
         env: {QT_QPA_PLATFORM: offscreen}
         run: |
-          if [ "$RUNNER_OS" = "macOS" ]; then B=dist/pinz.app/Contents/MacOS/pinz; elif [ "$RUNNER_OS" = "Windows" ]; then B=dist/pinz/pinz.exe; else B=dist/pinz/pinz; fi
+          if [ "$RUNNER_OS" = "Windows" ]; then B=dist/pinz/pinz-cli.exe; else B=dist/pinz/pinz-cli; fi
+          "$B" --version
           "$B" first --out smoke
-          ls smoke
+          ls smoke/first_order
       - name: Zip
         shell: bash
         run: |

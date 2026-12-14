@@ -1,7 +1,8 @@
 # PyInstaller spec for the pinz desktop app (Windows, macOS, Linux).
 #   pip install -e ".[gui]" pyinstaller
 #   pyinstaller packaging/pinz.spec --noconfirm
-# Output: dist/pinz/ (one folder; zip it), and on macOS dist/pinz.app.
+# Output: dist/pinz/ (one folder; zip it) with pinz (GUI) and pinz-cli (command line);
+# on macOS also dist/pinz.app.
 # ngspice is NOT bundled (separate licence, platform builds): users install it,
 # and pinz finds it on PATH, in the usual install folders, or via Help > Set ngspice path.
 import os
@@ -26,7 +27,11 @@ a = Analysis([os.path.join(SPECPATH, "pinz_gui_launcher.py")], pathex=[ROOT], da
 pyz = PYZ(a.pure)
 exe = EXE(pyz, a.scripts, [], exclude_binaries=True, name="pinz", icon=icon, console=False,
           debug=False, strip=False, upx=False)
-coll = COLLECT(exe, a.binaries, a.datas, strip=False, upx=False, name="pinz")
+# Same program with a console, for the command line (a windowed .exe has no stdout on Windows):
+#   pinz-cli kat    pinz-cli first --out results    pinz-cli --help
+exe_cli = EXE(pyz, a.scripts, [], exclude_binaries=True, name="pinz-cli", icon=icon, console=True,
+              debug=False, strip=False, upx=False)
+coll = COLLECT(exe, exe_cli, a.binaries, a.datas, strip=False, upx=False, name="pinz")
 if sys.platform == "darwin":
     app = BUNDLE(coll, name="pinz.app", icon=icon, bundle_identifier="com.hongselectronics.pinz",
                  info_plist={"NSHighResolutionCapable": True})

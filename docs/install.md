@@ -34,5 +34,5 @@ command line, or use *Help > Set ngspice path* in the GUI.
 Tagged releases attach zipped one-folder builds for Windows, macOS and Linux
 (made with PyInstaller by `.github/workflows/release.yml`). They do not include
 ngspice. They are not code-signed, so Windows SmartScreen and macOS Gatekeeper
-will warn on first start. The same executable also runs the command line:
-`pinz.exe kat`, `pinz first ...`.
+will warn on first start. The folder has two programs: `pinz` (the GUI) and
+`pinz-cli` (the command line, with a console): `pinz-cli kat`, `pinz-cli first ...`.
