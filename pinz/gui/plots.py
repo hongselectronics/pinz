@@ -95,7 +95,10 @@ class PlotPanel(QtWidgets.QWidget):
                               "legend.labelcolor": t["fg"]})
         with matplotlib.rc_context(rc):
             self.fig.clear()
-            self.fig.set_dpi(100)
+            # No set_dpi here: on HiDPI/Retina screens the Qt backend scales the figure
+            # dpi by the device pixel ratio (100 -> 200 at 2x); resetting it drew the plot
+            # at half size into a 2x buffer (test_hidpi_plot_fills_canvas). dpi=100 in the
+            # constructor covers the 200-dpi matplotlibrc case.
             self.fig.set_facecolor(t["fig"])
             m = self.mode
             if m == MODES[0]:

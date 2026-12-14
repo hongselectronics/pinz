@@ -98,3 +98,33 @@ def test_print_export_is_white(win, tmp_path):
     im = np.asarray(Image.open(p).convert("RGB"))
     assert (im[5, 5] == 255).all()
     w.apply_theme("light")
+
+
+def test_hidpi_plot_fills_canvas(tmp_path):
+    """On a 2x (Retina) or 1.5x screen the plot must be rendered at the physical pixel
+    size. v0.2.0 reset the figure dpi to 100 on every redraw, which drew the plot at half
+    size into the 2x buffer on macOS. QT_SCALE_FACTOR has to be set before Qt starts,
+    hence the subprocess."""
+    import subprocess
+    import sys
+    code = """
+import os, sys
+from PySide6 import QtWidgets, QtCore
+app = QtWidgets.QApplication([])
+from pinz.gui import app as A
+w = A.MainWindow(); w.resize(1000, 700); w.show()
+for _ in range(10): app.processEvents()
+for th in ("light", "dark"):
+    w.apply_theme(th); w.redraw()
+    for _ in range(5): app.processEvents()
+c = w.plot.canvas; r = c.get_renderer()
+print(c.device_pixel_ratio, r.width, c.width() * c.device_pixel_ratio, r.height, c.height() * c.device_pixel_ratio)
+"""
+    for scale in ("2", "1.5"):
+        env = dict(os.environ, QT_QPA_PLATFORM="offscreen", QT_SCALE_FACTOR=scale, HOME=str(tmp_path),
+                   USERPROFILE=str(tmp_path))
+        out = subprocess.run([sys.executable, "-c", code], env=env, capture_output=True, text=True, timeout=120)
+        line = [x for x in out.stdout.splitlines() if x.strip()][-1]
+        ratio, rw, ew, rh, eh = map(float, line.split())
+        assert ratio == float(scale)
+        assert abs(rw - ew) <= 1 and abs(rh - eh) <= 1, f"scale {scale}: rendered {rw}x{rh}, widget {ew}x{eh}"

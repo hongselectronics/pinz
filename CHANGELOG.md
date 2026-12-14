@@ -2,6 +2,14 @@
 
 All outputs remain SIMULATED with assumed parameters until TP-1/TP-2 data calibrate them.
 
+## 0.2.1 (2026-12-13)
+
+### Fixed
+- GUI plot on HiDPI screens (macOS Retina, Windows at 125-200 % scaling): the plot was drawn at a
+  fraction of its pane with stale pixels beside it, because every redraw reset the figure dpi to 100
+  and undid matplotlib's device-pixel-ratio scaling. New test `test_hidpi_plot_fills_canvas` runs the
+  GUI at 2x and 1.5x.
+
 ## 0.2.0 (2026-12-13)
 
 ### Models
