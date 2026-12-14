@@ -1,0 +1,7 @@
+case,max_err_pct_0.1-10MHz,max_err_pct_10-50MHz,max_err_pct_0.05-3GHz,min_dB
+Cal: supply open; meas: JS220 18 uA range (1111 ohm),99.9588,64.8323,47.873,nan
+Cal: supply open; meas: JS220 high range (~0.1 ohm),109.909,8311.11,266.822,nan
+Cal and meas with the same DC-port termination,7.84468e-11,5.71443e-13,7.37911e-13,nan
+"error-box |S21 S12| min, 0.1-10MHz (dB)",nan,nan,nan,-5.81091
+"error-box |S21 S12| min, 10-50MHz (dB)",nan,nan,nan,-0.193089
+"error-box |S21 S12| min, 0.05-3GHz (dB)",nan,nan,nan,-0.193249

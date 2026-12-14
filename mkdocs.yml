@@ -1,0 +1,31 @@
+site_name: pinz
+site_description: Supply-pin impedance models of CMOS ICs (ngspice + scikit-rf), with a cross-platform GUI
+repo_url: https://github.com/hongselectronics/pinz
+theme:
+  name: material
+  logo: img/pinz_128.png
+  favicon: img/pinz_32.png
+  palette:
+    - scheme: default
+      toggle: {icon: material/weather-night, name: Dark mode}
+    - scheme: slate
+      toggle: {icon: material/weather-sunny, name: Light mode}
+exclude_docs: |
+  gen.py
+markdown_extensions:
+  - admonition
+  - tables
+  - toc: {permalink: true}
+nav:
+  - Overview: index.md
+  - Install: install.md
+  - The GUI: gui.md
+  - Measured data: measurement.md
+  - Instruments: instruments.md
+  - Device and package library: library.md
+  - Models: models.md
+  - Parameters: parameters.md
+  - Verification: verification.md
+  - Reproducibility: reproducibility.md
+  - Command line: cli.md
+  - Releasing: releasing.md

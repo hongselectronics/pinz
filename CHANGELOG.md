@@ -1,0 +1,51 @@
+# Changelog
+
+All outputs remain SIMULATED with assumed parameters until TP-1/TP-2 data calibrate them.
+
+## 0.2.0 (2026-12-13)
+
+### Models
+- Lossy fixture feed: conductor loss ∝ √f (`tl_r_1ghz`) and dielectric loss (`tl_tand`), applied in Python
+  after the pad-plane ngspice run; checked against scikit-rf (KAT-15).
+- Temperature parameter (`temp_c`, passed to ngspice `.temp`).
+- Custom device models: point pinz at your own SPICE files (KAT-17 checks the path against the bundled GF180).
+- New devices: 74HC02, 74HC08, 74HC86, CD4001B, CD4069UB; new package SSOP-14. DC truth tables of every
+  device and model set are checked (KAT-16, 248 outputs).
+- IBIS input C_comp can set the 2nd-order pad capacitance.
+
+### Library
+- Devices, packages and process families as YAML files, shipped and in a user library
+  (`~/.pinz/library` or `$PINZ_LIBRARY`).
+
+### Measured data
+- Load many files named by the test-plan convention; group by family, mfr, lot, state, V_DD; device-level
+  statistics (n = devices, not sweeps).
+- Sweeps and devices are averaged in Γ, not Z (KAT-19b shows why).
+- Group comparison against a ±kσ band; bands need ≥ 3 consecutive points.
+- TP-1 uncertainty file support; verification-standard gate; on-board coupon de-embedding in the GUI fit.
+- Batch fit with an automatic fit band; Monte Carlo envelope over assumed tolerances.
+- Fit initial guess and auto band use only clear resonances: a noise dip once gave L_s = 12 µH (KAT-22b/c).
+
+### Instruments
+- Copper Mountain S5085 (S2VNA) and LibreVNA SCPI drivers, a simulator, and optional Joulescope JS220
+  I_DDQ. pinz checks the sweep settings before each acquisition and never switches the DC supply.
+  Drivers are tested only against scripted servers (KAT-24, KAT-25).
+
+### GUI
+- Plot modes: |Z|/phase/|S11|, Smith chart, series R/C/L, admittance G/B, compare A vs B.
+- Markers M1–M4 with a readout table and snap-to-resonance; hold trace; parameter slider and curve
+  families; Monte Carlo envelope.
+- Data tab, instrument, coupon, verification, tolerance and custom-model dialogs.
+- Undo/redo, autosave, recent projects, parameter search and "changed only" filter, out-of-range
+  highlighting, Library menu, HTML/PDF report export.
+
+### Reproducibility and release
+- Provenance (version, git commit, ngspice, model hashes, project hash) in every output.
+- CLI `batch` and `compare` commands.
+- PyInstaller spec and release workflow (draft releases), PyPI Trusted Publishing workflow, mkdocs site,
+  quickstart notebook, offscreen GUI tests.
+
+## 0.1.0 (2026-12-13)
+
+First version: 1st- and 2nd-order models, six packages, IBIS reader, fixture de-embedding, coupon
+calibration, fit, bias-tee residual study, PySide6 GUI with themes, known-answer tests.

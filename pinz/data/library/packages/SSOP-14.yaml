@@ -1,0 +1,8 @@
+# pinz package. TYPICAL values for a 0.65 mm SSOP-14 (DB); replace with the vendor IBIS [Pin] data.
+name: SSOP-14
+layout: dual
+n_pins: 14
+center: {r: 0.06, l: 1.3n, c: 0.28p}
+corner: {r: 0.08, l: 2.2n, c: 0.33p}
+k_mutual: 0
+note: 0.65 mm pitch, 6.2 x 5.3 mm body

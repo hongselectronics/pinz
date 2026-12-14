@@ -1,0 +1,16 @@
+# pinz device template. Same pinout as the CD4011B (CD4001B data sheet).
+name: CD4001B
+family: CD4000B
+gate: nor2_out2
+inputs_per_gate: 2
+note: quad 2-input NOR, B-series buffered output
+die: {die_area: 1.5e-6}
+pinouts:
+  14:
+    vdd: [14]
+    vss: [7]
+    gates:
+      - {in: [1, 2], out: 3}
+      - {in: [5, 6], out: 4}
+      - {in: [8, 9], out: 10}
+      - {in: [12, 13], out: 11}

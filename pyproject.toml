@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pinz"
+version = "0.2.0"
+description = "Supply-pin (VDD-VSS) impedance models of CMOS ICs, from fixture and package to transistor level, with ngspice and scikit-rf"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "Jeremy Hong"}]
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.21", "scipy>=1.7", "matplotlib>=3.5", "scikit-rf>=0.30", "pyyaml>=5.4"]
+keywords = ["impedance spectroscopy", "VNA", "ngspice", "scikit-rf", "counterfeit IC", "hardware security"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Science/Research",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Electronic Design Automation (EDA)",
+]
+
+[project.urls]
+Homepage = "https://github.com/hongselectronics/pinz"
+Issues = "https://github.com/hongselectronics/pinz/issues"
+
+[project.optional-dependencies]
+gui = ["PySide6>=6.5"]
+joulescope = ["joulescope>=1.0"]
+test = ["pytest>=7"]
+docs = ["mkdocs>=1.5", "mkdocs-material>=9"]
+
+[project.scripts]
+pinz = "pinz.cli:main"
+
+[project.gui-scripts]
+pinz-gui = "pinz.gui.app:main"
+
+[tool.setuptools.packages.find]
+include = ["pinz*"]
+
+[tool.setuptools.package-data]
+pinz = ["data/gf180mcu_ngspice/*", "data/icons/*", "data/library/*/*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

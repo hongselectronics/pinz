@@ -1,0 +1,18 @@
+# pinz device template. Same pinout as the 74HC04 (CD4069UB data sheet).
+name: CD4069UB
+family: CD4000B
+gate: inv_unbuf
+inputs_per_gate: 1
+note: hex inverter, unbuffered
+die: {die_area: 1.2e-6}
+pinouts:
+  14:
+    vdd: [14]
+    vss: [7]
+    gates:
+      - {in: [1], out: 2}
+      - {in: [3], out: 4}
+      - {in: [5], out: 6}
+      - {in: [9], out: 8}
+      - {in: [11], out: 10}
+      - {in: [13], out: 12}

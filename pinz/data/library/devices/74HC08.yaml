@@ -1,0 +1,15 @@
+# pinz device template. Same pinout as the 74HC00 (SN74HC08 data sheet).
+name: 74HC08
+family: 74HC
+gate: and2
+inputs_per_gate: 2
+note: quad 2-input AND
+pinouts:
+  14:
+    vdd: [14]
+    vss: [7]
+    gates:
+      - {in: [1, 2], out: 3}
+      - {in: [4, 5], out: 6}
+      - {in: [9, 10], out: 8}
+      - {in: [12, 13], out: 11}

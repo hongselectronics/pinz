@@ -1,0 +1,16 @@
+# pinz device template. Pinout from the TI SN74HC02 data sheet (check against the
+# vendor of the parts you measure). Gate topology is an ASSUMPTION.
+name: 74HC02
+family: 74HC
+gate: nor2_inv_nand
+inputs_per_gate: 2
+note: quad 2-input NOR
+pinouts:
+  14:
+    vdd: [14]
+    vss: [7]
+    gates:
+      - {in: [2, 3], out: 1}
+      - {in: [5, 6], out: 4}
+      - {in: [8, 9], out: 10}
+      - {in: [11, 12], out: 13}

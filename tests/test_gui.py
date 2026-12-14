@@ -1,0 +1,100 @@
+"""Offscreen GUI smoke tests (skipped when PySide6 is not installed)."""
+import glob
+import os
+
+import numpy as np
+import pytest
+
+pytest.importorskip("PySide6")
+os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+
+
+@pytest.fixture(scope="module")
+def win(tmp_path_factory):
+    os.environ["HOME"] = str(tmp_path_factory.mktemp("home"))
+    os.environ["USERPROFILE"] = os.environ["HOME"]
+    from PySide6 import QtWidgets
+    app = QtWidgets.QApplication.instance() or QtWidgets.QApplication([])
+    from pinz.gui import app as A
+    w = A.MainWindow()
+    w.redraw()
+    yield w, A
+    w.close()
+    app.processEvents()
+
+
+def test_edit_undo_redo_and_range_flag(win):
+    w, A = win
+    t = w.ptables["die1"]
+    r = t.keys.index("c_die")
+    t.item(r, 1).setText("50n")
+    assert w.project.values()["c_die"] == pytest.approx(50e-9)
+    assert "c_die" in A.params.out_of_range(w.project.values())
+    w.undo()
+    assert w.project.values()["c_die"] == pytest.approx(16e-12)
+    w.redo()
+    assert w.project.values()["c_die"] == pytest.approx(50e-9)
+    w.undo()
+
+
+def test_search_filter(win):
+    w, _ = win
+    w.ed_search.setText("nwell")
+    t = w.ptables["die2"]
+    shown = [t.keys[i] for i in range(t.rowCount()) if not t.isRowHidden(i)]
+    assert shown and all("nwell" in k or "well" in (k + str(t.item(t.keys.index(k), 0).toolTip())).lower()
+                         for k in shown)
+    w.ed_search.setText("")
+
+
+def test_plot_modes_markers_mc(win):
+    w, A = win
+    for m in A.MODES[:4]:
+        w.cb_mode.setCurrentText(m)
+        w.redraw()
+    w.cb_mode.setCurrentText(A.MODES[0])
+    w.markers.snap()
+    w.redraw()
+    mk = w.markers.markers()
+    assert len(mk) == 1 and 3.9e8 < mk[0]["f"] < 4.2e8
+    w.mc_n = 30
+    w.ck_mc.setChecked(True)
+    w.redraw()
+    w.ck_mc.setChecked(False)
+
+
+def test_data_compare_report(win, tmp_path):
+    w, A = win
+    from pinz import instruments
+    from pinz.project import Project
+    for i, (lot, sc) in enumerate([("L1", 1.0), ("L1", 1.01), ("L2", 1.25), ("L2", 1.24)]):
+        q = Project.from_dict(w.project.to_dict())
+        q.set("c_die", 16e-12 * sc)
+        instruments.acquire(instruments.Simulator(q, seed=i),
+                            dict(device_id=f"74HC00-TI-{lot}-{i:02d}", board="B1", state="11", vdd=5.0,
+                                 instr="SIM"), str(tmp_path), n_sweeps=2)
+    w.data.cb_key.setCurrentIndex(1)
+    w.data.add_paths(sorted(glob.glob(str(tmp_path / "*.s1p"))))
+    assert len(w.data.groups) == 2
+    w.data.check_all_groups()
+    w.data.cb_a.setCurrentIndex(0)
+    w.data.cb_b.setCurrentIndex(1)
+    w.do_compare()
+    c = w.compare_result
+    mid = (c["f"] > 20e6) & (c["f"] < 200e6)
+    assert np.all(c["exceeds"][mid]) and np.median(c["delta_pct"][mid]) < -10
+    for ext in ("html", "pdf"):
+        p = tmp_path / f"r.{ext}"
+        A.report.export(w, str(p))
+        assert p.stat().st_size > 10000
+
+
+def test_print_export_is_white(win, tmp_path):
+    w, _ = win
+    from PIL import Image
+    w.apply_theme("darcula")
+    p = tmp_path / "fig.png"
+    w.save_print(str(p))
+    im = np.asarray(Image.open(p).convert("RGB"))
+    assert (im[5, 5] == 255).all()
+    w.apply_theme("light")

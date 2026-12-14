@@ -1,0 +1,50 @@
+{
+  "pinz": "0.2.0",
+  "git_commit": null,
+  "git_dirty": null,
+  "created": "2026-12-13T19:03:29-05:00",
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "scikit_rf": "2.3.0",
+  "ngspice": "42",
+  "ngspice_path": "/usr/bin/ngspice",
+  "gf180_model_sha256": {
+    "design.ngspice": "8d9721a5bf8f",
+    "sm141064.ngspice": "73fc67d38747",
+    "smbb000149.ngspice": "3b0995ba269b"
+  },
+  "project_sha256": "4f5fda60f024",
+  "project": {
+    "pinz_version": "0.2.0",
+    "device": "74HC00",
+    "models": "generic",
+    "package": {
+      "name": "SOIC-14",
+      "layout": "dual",
+      "n_pins": 14,
+      "k_mutual": 0.0,
+      "n_supply": 1,
+      "source": "TYPICAL",
+      "note": "1.27 mm pitch, 8.65 x 3.9 mm body",
+      "center": [
+        0.05,
+        1.8000000000000002e-09,
+        3.4999999999999997e-13
+      ],
+      "corner": [
+        0.07,
+        3.0000000000000004e-09,
+        4e-13
+      ],
+      "epad": null,
+      "pins": {},
+      "signals": {}
+    },
+    "overrides": {},
+    "notes": "",
+    "custom_models": {},
+    "settings": {}
+  }
+}

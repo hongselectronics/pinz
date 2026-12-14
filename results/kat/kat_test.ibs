@@ -1,0 +1,22 @@
+[IBIS Ver] 5.0
+[Component] KATPART
+[Package]
+| variable typ min max
+R_pkg 0.1 0.05 0.2
+L_pkg 2.5nH 2nH 3nH
+C_pkg 0.5pF 0.4pF 0.6pF
+[Pin] signal_name model_name R_pin L_pin C_pin
+1 A in_model 81.2m 2.36nH 0.53pF
+7 GND GND
+14 VCC POWER 60m 3.1nH 0.61pF
+[Model] in_model
+Model_type Input
+Polarity Non-Inverting
+C_comp 3.5pF 3.0pF 4.0pF
+[Voltage Range] 5.0 4.5 5.5
+[GND Clamp]
+| V I
+-1.0 -10mA NA NA
+[Model] out_model
+Model_type Output
+C_comp 5pF NA NA

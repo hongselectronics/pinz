@@ -1,0 +1,19 @@
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+.venv/
+results/**/spice/
+results/**/*.dat
+results/**/*.log
+results/**/_pdk
+.pytest_cache/
+examples/sample_data/
+site/
+packaging/build/
+*.spec.bak
+results/kat/runs/
+Claude outputs/
+_to_delete/
+_archive_first_attempt/
