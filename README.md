@@ -1,6 +1,4 @@
-# Modeling (initial pass, UNVERIFIED, superseded by pinz)
-
-Superseded: the modeling now lives in pinz (https://github.com/hongselectronics/pinz). This folder is kept only as a record.
+<h1 align="center"><img src="docs/img/banner.png" width="880" alt="pinz: supply-pin impedance models of CMOS ICs"></h1>
 
 <p align="center"><b>From fixture and package to transistors, for impedance-spectroscopy screening<br>
 of counterfeit, reclaimed and stressed parts.</b></p>
