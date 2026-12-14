@@ -1,0 +1,18 @@
+* pinz subset of the SkyWater SKY130 ngspice models (Apache-2.0, see LICENSE and SOURCE_COMMIT):
+* typical corner of the 5 V transistors (nfet_g5v0d10v5, pfet_g5v0d10v5) and the junction
+* diodes pinz uses (n-well/p-sub ps2nw, n+/p-well pw2nd_05v5, p+/n-well pd2nw_05v5).
+* Files are unmodified copies from google/skywater-pdk-libs-sky130_fd_pr; only this
+* index file is new. Geometry is in micrometres (.option scale=1.0u, as in the PDK).
+.lib tt
+.option scale=1.0u
+.param sky130_fd_pr__pfet_01v8__ajunction_mult = 9.9626e-1 sky130_fd_pr__pfet_01v8__pjunction_mult = 1.0009e+0
+.include "lod.spice"
+.include "nonfet.spice"
+.include "sky130_fd_pr__nfet_g5v0d10v5__mismatch.corner.spice"
+.include "sky130_fd_pr__pfet_g5v0d10v5__mismatch.corner.spice"
+.include "sky130_fd_pr__nfet_g5v0d10v5__tt.corner.spice"
+.include "sky130_fd_pr__pfet_g5v0d10v5__tt.corner.spice"
+.include "sky130_fd_pr__model__parasitic__diode_ps2nw.model.spice"
+.include "sky130_fd_pr__diode_pw2nd_05v5.model.spice"
+.include "sky130_fd_pr__diode_pd2nw_05v5.model.spice"
+.endl tt

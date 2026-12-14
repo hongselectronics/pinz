@@ -25,6 +25,7 @@ import numpy as np
 
 PKG_DIR = os.path.dirname(os.path.abspath(__file__))
 GF180_DIR = os.path.join(PKG_DIR, "data", "gf180mcu_ngspice")
+SKY130_DIR = os.path.join(PKG_DIR, "data", "sky130_ngspice")
 _override = None
 
 
@@ -90,13 +91,16 @@ def _no_window():
 
 
 def _link_pdk(run_dir):
-    dst = os.path.join(run_dir, "_pdk")
-    if os.path.isdir(dst):
-        return
-    try:
-        os.symlink(GF180_DIR, dst, target_is_directory=True)
-    except (OSError, NotImplementedError):          # Windows without symlink rights
-        shutil.copytree(GF180_DIR, dst)
+    """Bundled model folders appear in each run folder under short relative names, so
+    no absolute path (which may contain spaces) ever enters a netlist."""
+    for name, src in (("_pdk", GF180_DIR), ("_sky130", SKY130_DIR)):
+        dst = os.path.join(run_dir, name)
+        if os.path.isdir(dst) or not os.path.isdir(src):
+            continue
+        try:
+            os.symlink(src, dst, target_is_directory=True)
+        except (OSError, NotImplementedError):          # Windows without symlink rights
+            shutil.copytree(src, dst)
 
 
 def read_wrdata(path):
@@ -121,7 +125,7 @@ def run(netlist, name, run_dir):
     if not re.match(r"^[A-Za-z0-9_.-]+$", name):
         raise ValueError(f"run name must be plain ASCII without spaces: {name!r}")
     os.makedirs(run_dir, exist_ok=True)
-    if "_pdk/" in netlist:
+    if "_pdk/" in netlist or "_sky130/" in netlist:
         _link_pdk(run_dir)
     for m in re.finditer(r"^\* pinz-modeldir (\S+) (.+)$", netlist, re.M):   # custom model files
         tag, src = m.group(1), m.group(2).strip()

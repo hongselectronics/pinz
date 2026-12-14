@@ -19,6 +19,7 @@ Source tags used below:
     TYPICAL     typical range for the part class (see note); still needs a source
     DOC:<ref>   taken from a cited document (README lists the references)
     PDK:gf180   GF180MCU ngspice model file (pinz/data/gf180mcu_ngspice, Apache-2.0)
+    PDK:sky130  SkyWater SKY130 ngspice model file (pinz/data/sky130_ngspice, Apache-2.0)
 """
 from dataclasses import dataclass, field
 
@@ -106,6 +107,7 @@ _p("c_int", 3e-12, "F", "die2", "ASSUMED", "TP-2 fit",
 _p("r_int", 2.0, "ohm", "die2", "ASSUMED", "TP-2 fit")
 _p("r_leak2", 500e6, "ohm", "die2", "ASSUMED", "JS220 I_DDQ", "explicit leak path")
 _p("l_mos_gf180", 0.7e-6, "m", "die2", "PDK:gf180", "-", "6 V device minimum-ish length")
+_p("l_mos_sky130", 0.5e-6, "m", "die2", "PDK:sky130", "-", "5 V device (g5v0d10v5) minimum length")
 _p("w_out_n", 60e-6, "m", "die2", "ASSUMED", "-", "output stage, ~20 mA sat at 4.5 V (generic)")
 _p("w_out_p", 120e-6, "m", "die2", "ASSUMED", "-")
 _p("w_mid_n", 10e-6, "m", "die2", "ASSUMED", "-", "NOR2 stage")
@@ -180,7 +182,7 @@ RANGES = {
     "die_area": (0.01e-6, 100e-6), "nwell_fraction": (0.01, 0.8), "nwell_perim_factor": (1, 20),
     "w_scale": (0.05, 20), "r_nwell": (0, 100), "a_clamp": (0, 1e-7), "a_esd_io": (0, 1e-8),
     "r_in": (0, 5e3), "c_pad": (0, 5e-12), "c_int": (0, 1e-9), "r_int": (0, 100), "r_leak2": (1e3, 1e13),
-    "l_mos_gf180": (0.5e-6, 50e-6), "l_diff": (0.2e-6, 20e-6),
+    "l_mos_gf180": (0.5e-6, 50e-6), "l_mos_sky130": (0.5e-6, 20e-6), "l_diff": (0.2e-6, 20e-6),
     "bt_c_block": (1e-12, 10e-6), "bt_l_choke": (1e-9, 1e-3), "sup_r_cal": (0, 1e12), "sup_r_meas": (0, 1e9),
 }
 

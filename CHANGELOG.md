@@ -2,6 +2,22 @@
 
 All outputs remain SIMULATED with assumed parameters until TP-1/TP-2 data calibrate them.
 
+## 0.3.0 (2026-12-13)
+
+### Added
+- **SkyWater SKY130 device models** as a third bundled model set (`sky130`): the 5 V transistors
+  (`nfet_g5v0d10v5`, `pfet_g5v0d10v5`) and the n-well, n+ and p+ junction diodes, typical corner. 1.3 MB
+  subset of unmodified files from google/skywater-pdk-libs-sky130_fd_pr (Apache-2.0), V_DD up to 5.5 V.
+  In the GUI (model set and sweep checkbox) and the CLI (`--models sky130`).
+- KAT-10s (SKY130 junction C vs a hand calculation from the model files), KAT-10r (SKY130 geometry
+  scaling survives a second analysis); KAT-16 truth tables now cover all three bundled sets (372 outputs).
+
+### Fixed
+- ngspice runs now set options as netlist cards and `reset` between the operating point and the AC
+  sweep. With a PDK that uses `.option scale` (SKY130), ngspice otherwise reset the scale or applied it
+  twice, shrinking every junction and transistor. Results for the generic and GF180 sets are unchanged.
+- fig3 (V_DD sweep) is legible with three model sets.
+
 ## 0.2.2 (2026-12-13)
 
 ### Changed

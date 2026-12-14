@@ -75,8 +75,8 @@ usage: pinz second [-h] [--out OUT] [--project PROJECT]
                    [--device {74HC00,74HC04,CD4011B,74LVC1G00,74HC02,74HC08,74HC86,CD4001B,CD4069UB}]
                    [--package {DIP-14,SOIC-14,TSSOP-14,SOT-23-5,QFN-16,BGA-64,SSOP-14}]
                    [--ibis IBIS] [--set [NAME=VALUE ...]] [--ngspice NGSPICE]
-                   [--models {generic,gf180} [{generic,gf180} ...]] [--vdd VDD [VDD ...]]
-                   [--states STATES [STATES ...]]
+                   [--models {generic,gf180,sky130} [{generic,gf180,sky130} ...]]
+                   [--vdd VDD [VDD ...]] [--states STATES [STATES ...]]
 
 options:
   -h, --help            show this help message and exit
@@ -88,7 +88,8 @@ options:
   --set [NAME=VALUE ...]
                         parameter overrides, e.g. c_die=18p
   --ngspice NGSPICE     path to ngspice / ngspice_con.exe
-  --models {generic,gf180} [{generic,gf180} ...]
+  --models {generic,gf180,sky130} [{generic,gf180,sky130} ...]
+                        device model sets (default: generic gf180)
   --vdd VDD [VDD ...]
   --states STATES [STATES ...]
 ```
@@ -173,8 +174,8 @@ usage: pinz all [-h] [--out OUT] [--project PROJECT]
                 [--device {74HC00,74HC04,CD4011B,74LVC1G00,74HC02,74HC08,74HC86,CD4001B,CD4069UB}]
                 [--package {DIP-14,SOIC-14,TSSOP-14,SOT-23-5,QFN-16,BGA-64,SSOP-14}] [--ibis IBIS]
                 [--set [NAME=VALUE ...]] [--ngspice NGSPICE]
-                [--models {generic,gf180} [{generic,gf180} ...]] [--vdd VDD [VDD ...]]
-                [--states STATES [STATES ...]]
+                [--models {generic,gf180,sky130} [{generic,gf180,sky130} ...]]
+                [--vdd VDD [VDD ...]] [--states STATES [STATES ...]]
 
 options:
   -h, --help            show this help message and exit
@@ -186,7 +187,8 @@ options:
   --set [NAME=VALUE ...]
                         parameter overrides, e.g. c_die=18p
   --ngspice NGSPICE     path to ngspice / ngspice_con.exe
-  --models {generic,gf180} [{generic,gf180} ...]
+  --models {generic,gf180,sky130} [{generic,gf180,sky130} ...]
+                        device model sets (default: generic gf180)
   --vdd VDD [VDD ...]
   --states STATES [STATES ...]
 ```

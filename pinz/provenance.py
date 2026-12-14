@@ -48,9 +48,12 @@ def git_commit():
 def model_hashes():
     """Short SHA-256 of the bundled device-model files (so a result names its exact models)."""
     if "models" not in _cache:
-        d = os.path.join(PKG_DIR, "data", "gf180mcu_ngspice")
-        _cache["models"] = {f: _sha(os.path.join(d, f)) for f in sorted(os.listdir(d))
-                            if f.endswith(".ngspice")} if os.path.isdir(d) else {}
+        out = {}
+        for sub, ext in (("gf180mcu_ngspice", ".ngspice"), ("sky130_ngspice", ".spice")):
+            d = os.path.join(PKG_DIR, "data", sub)
+            if os.path.isdir(d):
+                out.update({f: _sha(os.path.join(d, f)) for f in sorted(os.listdir(d)) if f.endswith(ext)})
+        _cache["models"] = out
     return _cache["models"]
 
 
@@ -74,7 +77,7 @@ def info(project=None):
         "python": sys.version.split()[0], "platform": platform.platform(),
         "numpy": numpy.__version__, "scipy": scipy.__version__, "scikit_rf": skrf.__version__,
         "ngspice": ver, "ngspice_path": exe,
-        "gf180_model_sha256": model_hashes(),
+        "model_sha256": model_hashes(),
         "project_sha256": project_hash(project),
     }
 

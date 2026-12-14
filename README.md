@@ -25,10 +25,10 @@ DIP leads pull the series resonance down. The grey band is a Monte Carlo spread 
 the assumed parameter tolerances; the marker sits on the 404 MHz resonance. SIMULATED.</sub>
 
 > [!IMPORTANT]
-> **Research software, version 0.2.0.** The model parameters are engineering
+> **Research software, version 0.3.0.** The model parameters are engineering
 > assumptions (each is labelled with its source and the measurement that
 > should calibrate it), and **no result has been compared with a measurement
-> yet.** The 48 known-answer tests show that the code computes what it claims
+> yet.** The 50 known-answer tests show that the code computes what it claims
 > to. They do not show that the default values describe any real part.
 
 ## Features
@@ -39,8 +39,10 @@ the assumed parameter tolerances; the marker sits on the 404 MHz resonance. SIMU
   - *2nd order* in ngspice: bias-dependent n-well and ESD junctions, I/O
     cells, and transistor-level gates, swept over V_DD and logic state.
 - **Devices.** 74HC00, 74HC02, 74HC04, 74HC08, 74HC86, CD4001B, CD4011B,
-  CD4069UB and 74LVC1G00, with generic level-1 models, the open GF180MCU 6 V
-  models (bundled), or your own SPICE models. Add devices as YAML files.
+  CD4069UB and 74LVC1G00. Their transistors and junctions can come from
+  generic level-1 models, two open PDKs bundled with pinz (GlobalFoundries
+  GF180MCU 6 V and SkyWater SKY130 5 V devices), or your own SPICE models.
+  Add devices as YAML files.
 - **Packages.** DIP, SOIC, SSOP, TSSOP, SOT-23, QFN with exposed pad and
   wire-bond BGA, with per-pin R/L/C. Edit any pin or import them from a vendor
   IBIS file.
@@ -130,13 +132,14 @@ Details: [Models](docs/models.md), [Parameters](docs/parameters.md).
 
 ## How it is checked
 
-`pinz kat` (or `pytest`) runs 48 known-answer checks in about 10 seconds. Each
+`pinz kat` (or `pytest`) runs 50 known-answer checks in about 20 seconds. Each
 compares pinz against an independent answer:
 
 - ngspice against closed forms for every package;
 - scikit-rf for embedding, de-embedding, calibration and the lossy line;
 - hand calculations of junction capacitance;
-- the DC truth tables of every device and model set (248 outputs);
+- the DC truth tables of every device with every bundled model set (372 outputs);
+- SKY130 junction capacitance against a hand calculation from its model files;
 - fits of synthetic data with known parameters, including noisy data;
 - the instrument drivers against scripted SCPI servers.
 
@@ -171,8 +174,11 @@ These are hypotheses to test with measurements. The full analysis is in the
 - The S5085, LibreVNA and JS220 drivers follow the vendors' documentation but
   have only been tested against simulated servers. Check your first files
   against the instrument's own export.
-- The GF180MCU models are a modern 180 nm, 6 V process standing in for the
-  legacy processes of 74HC and 4000-series parts.
+- The GF180MCU (180 nm, 6 V) and SKY130 (130 nm, 5 V devices) models are
+  modern processes standing in for the legacy processes of 74HC and
+  4000-series parts. They bracket the result rather than reproduce a real
+  part: at 5 V the 74HC00's C_eff is 21 pF (generic), 23 pF (GF180) and 17 pF
+  (SKY130). SKY130 runs stop at 5.5 V and GF180 runs at 6.6 V.
 - Pin maps for QFN and BGA versions of the logic parts are illustrative, and
   are marked as such in every output.
 
@@ -208,7 +214,10 @@ If pinz helps your work, please cite it with the metadata in
 
 pinz is released under the [MIT License](LICENSE). The bundled GF180MCU
 ngspice models (`pinz/data/gf180mcu_ngspice/`) are Copyright 2022
-GlobalFoundries PDK Authors, under the Apache License 2.0 included there.
+GlobalFoundries PDK Authors, and the bundled SKY130 subset
+(`pinz/data/sky130_ngspice/`, unmodified files from
+google/skywater-pdk-libs-sky130_fd_pr) is Copyright 2020 The SkyWater PDK
+Authors; both are under the Apache License 2.0 included in each folder.
 scikit-rf (BSD-3) and ngspice (modified BSD) are used as libraries and tools.
 
 pinz is developed by Jeremy Hong as part of doctoral research in Electrical

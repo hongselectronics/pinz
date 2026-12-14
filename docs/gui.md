@@ -7,8 +7,9 @@ Start it with `pinz-gui` or `python -m pinz gui`.
 ## Left: what is modelled
 
 - **Device, package, 2nd-order device models.** Model sets are *generic* (level-1,
-  per family), *gf180* (bundled GF180MCU 6 V devices) and *custom* (your own
-  model files; see below).
+  per family), *gf180* (bundled GF180MCU 6 V devices, to 6.6 V), *sky130*
+  (bundled SkyWater SKY130 5 V devices, to 5.5 V) and *custom* (your own model
+  files; see below).
 - **Parameter tabs.** Every parameter with its unit, source and the measurement that
   should calibrate it. Values you changed are **bold**. Values outside a
   plausible range are shaded orange, with the range in the tooltip. The search box filters

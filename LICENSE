@@ -27,3 +27,9 @@ pinz/data/gf180mcu_ngspice/ contains the GF180MCU ngspice device models from
 google/globalfoundries-pdk-libs-gf180mcu_fd_pr (commit 9f992d5, 2023-05-31),
 Copyright 2022 GlobalFoundries PDK Authors, licensed under the Apache License,
 Version 2.0 (see pinz/data/gf180mcu_ngspice/LICENSE).
+
+pinz/data/sky130_ngspice/ contains a subset of the SkyWater SKY130 ngspice device
+models from google/skywater-pdk-libs-sky130_fd_pr (commit f62031a, 2020-11-10;
+files unmodified, plus the index file pinz_sky130.lib.spice), Copyright 2020 The
+SkyWater PDK Authors, licensed under the Apache License, Version 2.0 (see
+pinz/data/sky130_ngspice/LICENSE).

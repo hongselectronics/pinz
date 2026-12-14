@@ -231,6 +231,34 @@ def run_all(out_dir=None, echo=print, include_spice=True):
         R.check("KAT-10", "C_eff(1 MHz) ngspice vs hand calc, diode-only die (2 devices, 2 packages, 3 V_DD)",
                 worst, 5e-3, note="Cj = Cj0/(1+V/Vj)^m summed element by element")
 
+        # KAT-10s: the same for the bundled SKY130 diodes. The hand calculation reads cj, mj,
+        # pb, cjsw, mjsw, php and the corner multipliers from the model files and works in SI
+        # units, so it also checks pinz's area x1e12 / pj x1e6 convention for SKY130 diodes.
+        worst_s = 0.0
+        for dname, pk, states in (("74HC00", "SOIC-14", ("00", "11")), ("74HC04", "SOIC-14", ("0", "1"))):
+            q = _pr(device=dname, package=packages.get(pk), models="sky130")
+            for vdd in (0.0, 2.0, 5.0):
+                for st in states:
+                    nm = f"kat10s_{dname}_{st}_{int(vdd * 10)}"
+                    fd, zd, _ = q.run_second(run, nm, vdd, st, with_fixture=False, with_mos=False,
+                                             with_outputs=False)
+                    worst_s = max(worst_s, abs(fit.c_eff(fd, zd, 1e6) /
+                                               analytic.c_lf_diode_only_sky130(p, q.package, q.dev, vdd, st) - 1))
+        R.check("KAT-10s", "SKY130: C_eff(1 MHz) ngspice vs hand calc from the model files, diode-only die",
+                worst_s, 5e-3, note="checks the um / area x1e12 / pj x1e6 SKY130 conventions")
+
+        # KAT-10r: the full SKY130 die (transistors too) gives the same Z whether the AC sweep
+        # follows an operating point (pinz's op -> reset -> ac) or runs alone. Without the
+        # 'reset', ngspice applied '.option scale' twice in the second analysis.
+        q = _pr(models="sky130")
+        net = q.netlist_second("kat10r_a", 5.0, "01", with_fixture=False)
+        i0, i1 = net.index("\nop\n"), net.index("reset\n")
+        alone = (net[:i0 + 1] + net[i1 + len("reset\n"):]).replace("kat10r_a.dat", "kat10r_b.dat")
+        fa, za, _ = spice.run(net, "kat10r_a", run)
+        fb, zb, _ = spice.run(alone, "kat10r_b", run)
+        R.check("KAT-10r", "SKY130 full die: Z after op -> reset -> ac equals a single AC-only run",
+                rel(za, zb), 1e-9, note="guards against ngspice re-applying .option scale")
+
     if include_spice:
         # KAT-16: every device template implements its logic function (DC truth table)
         bad, n = [], 0
@@ -238,7 +266,7 @@ def run_all(out_dir=None, echo=print, include_spice=True):
             fam = devices.FAMILIES[dev.family]
             vdd = 5.0 if fam.vdd_min <= 5.0 <= fam.vdd_max else fam.vdd_max
             pkg = packages.get("SOT-23-5") if 5 in dev.pinouts and 14 not in dev.pinouts else packages.get("SOIC-14")
-            for mdl in ("generic", "gf180"):
+            for mdl in ("generic", "gf180", "sky130"):
                 q = _pr(device=dname, package=pkg)
                 q.set("spice_ppd", 50)
                 for st in dev.states():
@@ -249,7 +277,7 @@ def run_all(out_dir=None, echo=print, include_spice=True):
                         n += 1
                         if (want == "1" and v < 0.9 * vdd) or (want == "0" and v > 0.1 * vdd):
                             bad.append(f"{dname}/{mdl}/{st}/pin{pin}={v:.2f}V")
-        R.check("KAT-16", f"DC truth tables: every device, both model sets, every state ({n} outputs)",
+        R.check("KAT-16", f"DC truth tables: every device, all bundled model sets (generic, GF180, SKY130), every state ({n} outputs)",
                 float(len(bad)), 0.0, kind="wrong outputs", note="; ".join(bad[:6]))
 
     # KAT-11: junction-law fit recovers known C(V)

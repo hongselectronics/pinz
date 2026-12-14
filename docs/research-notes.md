@@ -62,7 +62,7 @@ repository) had three faults:
 
 ## Known-answer tests in detail
 
-`python -m pinz kat` (or `pytest`) runs 48 checks and 5 diagnostics in about
+`python -m pinz kat` (or `pytest`) runs 50 checks and 5 diagnostics in about
 10 s and writes `kat_report.md`/`.csv`. `pytest` adds offscreen GUI tests.
 They cover:
 
@@ -87,7 +87,8 @@ They cover:
 - **Shunt-through**: Z = 25 S21/(1−S21), with and without the fixture.
 - **IBIS parser** including C_comp: on a synthetic file with known values.
 - **Lossy feed line** vs scikit-rf's `DefinedGammaZ0`: 5×10⁻¹⁶ (KAT-15).
-- **DC truth tables** of every device with both built-in model sets: 248 outputs, 0 wrong (KAT-16).
+- **DC truth tables** of every device with every bundled model set (generic, GF180, SKY130): 372 outputs, 0 wrong (KAT-16).
+- **SKY130**: junction C vs a hand calculation from the model files (KAT-10s) and geometry scaling across analyses (KAT-10r).
 - **Custom models**: GF180 declared as a custom set reproduces the built-in results exactly (KAT-17).
 - **Measured-data tools**: file-name parser, device-level statistics,
   Γ-domain averaging (a Z average is 5× worse near an open port, KAT-19b),

@@ -55,6 +55,7 @@ replace it. *Range* is the plausibility range used for the orange highlight in t
 | `r_int` | 2 | ohm | 0 - 100 | ASSUMED | TP-2 fit |  |
 | `r_leak2` | 500 M | ohm | 1 k - 10 T | ASSUMED | JS220 I_DDQ | explicit leak path |
 | `l_mos_gf180` | 700 n | m | 500 n - 50 u | PDK:gf180 | - | 6 V device minimum-ish length |
+| `l_mos_sky130` | 500 n | m | 500 n - 20 u | PDK:sky130 | - | 5 V device (g5v0d10v5) minimum length |
 | `w_out_n` | 60 u | m |  | ASSUMED | - | output stage, ~20 mA sat at 4.5 V (generic) |
 | `w_out_p` | 120 u | m |  | ASSUMED | - |  |
 | `w_mid_n` | 10 u | m |  | ASSUMED | - | NOR2 stage |

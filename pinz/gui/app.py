@@ -19,7 +19,7 @@ from PySide6.QtCore import Qt
 
 import json
 
-from .. import __version__, devices, fit, fixture, library, measure, packages, params, spice, workflows
+from .. import __version__, devices, fit, fixture, library, measure, netlists, packages, params, spice, workflows
 from ..project import Project, default_workdir
 
 import matplotlib  # noqa: E402,F401
@@ -326,9 +326,10 @@ class MainWindow(QtWidgets.QMainWindow):
         self.cb_pkg = QtWidgets.QComboBox()
         self.cb_pkg.addItems(list(packages.LIBRARY))
         self.cb_models = QtWidgets.QComboBox()
-        self.cb_models.addItems(["generic", "gf180", "custom"])
-        self.cb_models.setToolTip("Device models for the 2nd order: generic level-1 (family-dependent), "
-                                  "or GF180MCU 6 V devices (Apache-2.0) as an open-PDK stand-in")
+        self.cb_models.addItems(["generic", "gf180", "sky130", "custom"])
+        self.cb_models.setToolTip("Device models for the 2nd order: generic level-1 (family-dependent); "
+                                  "open-PDK stand-ins GF180MCU 6 V (to 6.6 V) or SkyWater SKY130 5 V "
+                                  "(to 5.5 V), both Apache-2.0 and bundled; or your own model files")
         form.addRow("Device", self.cb_dev)
         form.addRow("Package", self.cb_pkg)
         form.addRow("2nd-order devices", self.cb_models)
@@ -451,6 +452,8 @@ class MainWindow(QtWidgets.QMainWindow):
         self.ck_gen = QtWidgets.QCheckBox("generic")
         self.ck_gen.setChecked(True)
         self.ck_gf = QtWidgets.QCheckBox("GF180MCU")
+        self.ck_sky = QtWidgets.QCheckBox("SKY130")
+        self.ck_sky.setToolTip("SkyWater SKY130 5 V devices; V_DD above 5.5 V is skipped")
         mw = QtWidgets.QWidget()
         mh = QtWidgets.QHBoxLayout(mw)
         mh.setContentsMargins(0, 0, 0, 0)
@@ -458,6 +461,7 @@ class MainWindow(QtWidgets.QMainWindow):
         self.ck_cu.setToolTip("your own model files: Measure > Custom device models")
         mh.addWidget(self.ck_gen)
         mh.addWidget(self.ck_gf)
+        mh.addWidget(self.ck_sky)
         mh.addWidget(self.ck_cu)
         f2.addRow("Model sets", mw)
         hb = QtWidgets.QHBoxLayout()
@@ -1233,15 +1237,16 @@ class MainWindow(QtWidgets.QMainWindow):
             QtWidgets.QMessageBox.warning(self, "V_DD", str(e))
             return
         states = [c.text() for c in self.state_checks if c.isChecked()]
-        models = tuple(m for m, c in (("generic", self.ck_gen), ("gf180", self.ck_gf), ("custom", self.ck_cu))
-                       if c.isChecked())
+        models = tuple(m for m, c in (("generic", self.ck_gen), ("gf180", self.ck_gf), ("sky130", self.ck_sky),
+                                      ("custom", self.ck_cu)) if c.isChecked())
         if "custom" in models and not self.project.custom_models and not self.custom_models_dialog():
             models = tuple(m for m in models if m != "custom")
         fam = self.project.family
         if any(v > fam.vdd_max * 1.1 for v in vdds):
             self.log(f"warning: V_DD above the {fam.name} range ({fam.vdd_max:g} V)")
-        if "gf180" in models and any(v > 6.6 for v in vdds):
-            self.log("GF180MCU 6 V devices skipped above 6.6 V")
+        for m, vmax in netlists.VDD_MAX.items():
+            if m in models and any(v > vmax for v in vdds):
+                self.log(f"{m} devices skipped above {vmax:g} V")
         if not (vdds and states and models):
             return
         out = self._run_dir("second_order")
@@ -1443,6 +1448,7 @@ class MainWindow(QtWidgets.QMainWindow):
         box.setText(f"<b>pinz {__version__}</b><br>Supply-pin impedance models of CMOS ICs "
                     "(fixture, package, die), ngspice + scikit-rf.<br>MIT License, (c) 2026 Jeremy Hong."
                     "<br>GF180MCU device models: Apache-2.0, GlobalFoundries PDK Authors."
+                    "<br>SKY130 device models: Apache-2.0, The SkyWater PDK Authors."
                     "<br><br>All built-in parameter values are assumptions until calibrated "
                     "with measurements; see the README.")
         box.exec()

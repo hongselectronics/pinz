@@ -48,7 +48,8 @@ def main(argv=None):
         s.add_argument("--set", nargs="*", metavar="NAME=VALUE", help="parameter overrides, e.g. c_die=18p")
         s.add_argument("--ngspice", help="path to ngspice / ngspice_con.exe")
         if c in ("second", "all"):
-            s.add_argument("--models", nargs="+", default=["generic", "gf180"], choices=["generic", "gf180"])
+            s.add_argument("--models", nargs="+", default=["generic", "gf180"],
+                           choices=["generic", "gf180", "sky130"], help="device model sets (default: generic gf180)")
             s.add_argument("--vdd", nargs="+", type=float)
             s.add_argument("--states", nargs="+")
         if c == "fit":

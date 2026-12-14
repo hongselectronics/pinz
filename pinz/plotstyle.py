@@ -20,7 +20,7 @@ BLUE, ORANGE, GREEN, VERMIL, PURPLE, SKY, YELLOW, GREY = (
     "#0072B2", "#E69F00", "#009E73", "#D55E00", "#CC79A7", "#56B4E9", "#F0E442", "#6B6B6B")
 STATE_STYLE = {"00": (BLUE, "-", "o"), "01": (ORANGE, "--", "s"),
                "10": (GREEN, "-.", "^"), "11": (PURPLE, ":", "D")}
-MODEL_STYLE = {"generic": ("-", "o"), "gf180": ("--", "s"), "custom": ("-.", "^")}
+MODEL_STYLE = {"generic": ("-", "o"), "gf180": ("--", "s"), "sky130": (":", "D"), "custom": ("-.", "^")}
 
 
 def apply():

@@ -12,7 +12,10 @@ scikit-rf, truth tables, and synthetic data with known parameters. Examples:
 - grid interpolation (KAT-2); Touchstone, embedding and de-embedding round trips (KAT-4–6);
 - coupon calibration (KAT-7); fit recovery with correct confidence intervals (KAT-8, 9);
 - junction capacitance vs hand calculation, and the junction-law fit (KAT-10, 11);
-- lossy line vs scikit-rf (KAT-15); DC truth tables of every device (KAT-16);
+- SKY130 junction capacitance vs a hand calculation from its model files, and its
+  geometry scaling surviving a second analysis (KAT-10s, KAT-10r);
+- lossy line vs scikit-rf (KAT-15); DC truth tables of every device with every
+  bundled model set (KAT-16);
 - custom models reproduce the built-in GF180 results (KAT-17);
 - file-name parsing, device-level statistics, Γ-domain averaging, comparison,
   verification gate, batch fit and Monte Carlo (KAT-18–23);

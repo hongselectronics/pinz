@@ -7,7 +7,7 @@ import re
 
 import numpy as np
 
-from . import analytic, fit, fixture, plotstyle as ps, provenance, spice
+from . import analytic, fit, fixture, netlists, plotstyle as ps, provenance, spice
 
 VDDS_74HC = [0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.3, 3.5, 4.0, 4.5, 5.0, 5.5, 6.0]
 
@@ -154,9 +154,8 @@ def second_order(pr, out, vdds=None, states=None, models=("generic",), echo=prin
     p = pr.values()
     fg = spice.vna_grid(p)
     rows, curves = [], {}
-    cu_max = (pr.custom_models or {}).get("vdd_max") or 1e9
-    jobs = [(m, s, v) for m in models for s in states for v in vdds
-            if not (m == "gf180" and v > 6.6) and not (m == "custom" and v > cu_max)]
+    vmax = dict(netlists.VDD_MAX, custom=(pr.custom_models or {}).get("vdd_max") or 1e9)
+    jobs = [(m, s, v) for m in models for s in states for v in vdds if v <= vmax.get(m, 1e9)]
     for k, (mdl, st, v) in enumerate(jobs):
         if cancelled():
             echo("cancelled")
@@ -237,7 +236,7 @@ def _figures_second(pr, out, fg, rows, curves, models, vdds, states, vref):
     from matplotlib.lines import Line2D
     st0 = states[0]
     models = [m for m in models if any(k[0] == m for k in curves)]
-    name = {"generic": f"Generic {pr.family.name}", "gf180": "GF180MCU 6 V",
+    name = {"generic": f"Generic {pr.family.name}", "gf180": "GF180MCU 6 V", "sky130": "SKY130 5 V",
             "custom": (pr.custom_models or {}).get("name") or "Custom"}
 
     fig, ax = plt.subplots(2, len(models), figsize=(ps.PAGE_W, 4.6), sharex=True, sharey="row", squeeze=False)
@@ -253,8 +252,11 @@ def _figures_second(pr, out, fg, rows, curves, models, vdds, states, vref):
             ax[0, j].plot(fg, np.abs(z), color=c, label=f"{v:g} V")
             ax[1, j].plot(fg, np.degrees(np.angle(z)), color=c)
         ax[0, j].set_yscale("log")
-        ax[0, j].set_title(f"{name[mdl]} devices: first resonance rises with V_DD")
+        ax[0, j].set_title(f"{name[mdl]} devices" if len(models) > 1 else
+                           f"{name[mdl]} devices: first resonance rises with V_DD")
         ps.hz_axis(ax[1, j])
+        if len(models) > 2:                       # narrow columns: label every other decade
+            ax[1, j].set_xticks([1e5, 1e7, 1e9])
         ax[1, j].set_xlabel("Frequency")
         ax[1, j].set_yticks([-90, 0, 90])
         for a in ax[:, j]:
@@ -262,8 +264,10 @@ def _figures_second(pr, out, fg, rows, curves, models, vdds, states, vref):
     ax[0, 0].set_ylabel(f"|Z| at SMA plane (ohm)\ninputs {st0}")
     ax[1, 0].set_ylabel("Phase of Z (deg)")
     ax[0, -1].legend(title="V_DD", loc="lower left", ncol=2, fontsize=7, title_fontsize=7)
-    for a, l in zip(ax.flat, "abcd"):
+    for a, l in zip(ax.flat, "abcdefgh"):
         ps.panel_letter(a, l)
+    if len(models) > 1:
+        fig.suptitle("The first series resonance rises with V_DD", x=0.02, ha="left", fontsize=9)
     ps.stamp(fig, f"SIMULATED {pr.device} {pr.package.name.split(' ')[0]}, assumed parameters")
     _save(fig, os.path.join(out, "fig3_second_order_vdd_sweep.png"), pr)
     plt.close(fig)

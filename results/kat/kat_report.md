@@ -1,29 +1,29 @@
 # Known-answer tests
 
-ngspice 47, scikit-rf 2.3.0. 48 passed, 0 failed.
+ngspice 47, scikit-rf 2.3.0. 48 passed, 2 failed.
 
 | test | what | metric | value | tolerance | result | note |
 |---|---|---|---|---|---|---|
-| KAT-1DIP14 | 1st order DIP-14, SMA plane: ngspice vs closed form (native grid) | max |dGamma| | 1.046e-06 | 1.0e-05 | PASS |  |
-| KAT-1DIP14p | 1st order DIP-14, VDD pad: ngspice vs closed form | max rel. error | 3.537e-09 | 1.0e-05 | PASS |  |
-| KAT-1SOIC14 | 1st order SOIC-14, SMA plane: ngspice vs closed form (native grid) | max |dGamma| | 9.648e-07 | 1.0e-05 | PASS |  |
-| KAT-1SOIC14p | 1st order SOIC-14, VDD pad: ngspice vs closed form | max rel. error | 5.008e-10 | 1.0e-05 | PASS |  |
-| KAT-1TSSOP14 | 1st order TSSOP-14, SMA plane: ngspice vs closed form (native grid) | max |dGamma| | 9.391e-07 | 1.0e-05 | PASS |  |
-| KAT-1TSSOP14p | 1st order TSSOP-14, VDD pad: ngspice vs closed form | max rel. error | 4.069e-10 | 1.0e-05 | PASS |  |
-| KAT-1SOT235 | 1st order SOT-23-5, SMA plane: ngspice vs closed form (native grid) | max |dGamma| | 9.227e-07 | 1.0e-05 | PASS |  |
-| KAT-1SOT235p | 1st order SOT-23-5, VDD pad: ngspice vs closed form | max rel. error | 7.069e-10 | 1.0e-05 | PASS |  |
-| KAT-1QFN16 | 1st order QFN-16, SMA plane: ngspice vs closed form (native grid) | max |dGamma| | 1.172e-06 | 1.0e-05 | PASS |  |
-| KAT-1QFN16p | 1st order QFN-16, VDD pad: ngspice vs closed form | max rel. error | 7.816e-07 | 1.0e-05 | PASS |  |
-| KAT-1BGA64 | 1st order BGA-64, SMA plane: ngspice vs closed form (native grid) | max |dGamma| | 7.481e-07 | 1.0e-05 | PASS |  |
-| KAT-1BGA64p | 1st order BGA-64, VDD pad: ngspice vs closed form | max rel. error | 1.953e-09 | 1.0e-05 | PASS |  |
-| KAT-1SSOP14 | 1st order SSOP-14, SMA plane: ngspice vs closed form (native grid) | max |dGamma| | 9.444e-07 | 1.0e-05 | PASS |  |
-| KAT-1SSOP14p | 1st order SSOP-14, VDD pad: ngspice vs closed form | max rel. error | 3.803e-10 | 1.0e-05 | PASS |  |
+| KAT-1DIP14 | 1st order DIP-14, SMA plane: ngspice vs closed form (native grid) | max |dGamma| | 1.049e-06 | 1.0e-05 | PASS |  |
+| KAT-1DIP14p | 1st order DIP-14, VDD pad: ngspice vs closed form | max rel. error | 3.323e-07 | 1.0e-05 | PASS |  |
+| KAT-1SOIC14 | 1st order SOIC-14, SMA plane: ngspice vs closed form (native grid) | max |dGamma| | 9.673e-07 | 1.0e-05 | PASS |  |
+| KAT-1SOIC14p | 1st order SOIC-14, VDD pad: ngspice vs closed form | max rel. error | 2.930e-08 | 1.0e-05 | PASS |  |
+| KAT-1TSSOP14 | 1st order TSSOP-14, SMA plane: ngspice vs closed form (native grid) | max |dGamma| | 9.433e-07 | 1.0e-05 | PASS |  |
+| KAT-1TSSOP14p | 1st order TSSOP-14, VDD pad: ngspice vs closed form | max rel. error | 1.338e-08 | 1.0e-05 | PASS |  |
+| KAT-1SOT235 | 1st order SOT-23-5, SMA plane: ngspice vs closed form (native grid) | max |dGamma| | 9.266e-07 | 1.0e-05 | PASS |  |
+| KAT-1SOT235p | 1st order SOT-23-5, VDD pad: ngspice vs closed form | max rel. error | 1.571e-08 | 1.0e-05 | PASS |  |
+| KAT-1QFN16 | 1st order QFN-16, SMA plane: ngspice vs closed form (native grid) | max |dGamma| | 1.174e-06 | 1.0e-05 | PASS |  |
+| KAT-1QFN16p | 1st order QFN-16, VDD pad: ngspice vs closed form | max rel. error | 8.168e-07 | 1.0e-05 | PASS |  |
+| KAT-1BGA64 | 1st order BGA-64, SMA plane: ngspice vs closed form (native grid) | max |dGamma| | 7.556e-07 | 1.0e-05 | PASS |  |
+| KAT-1BGA64p | 1st order BGA-64, VDD pad: ngspice vs closed form | max rel. error | 4.454e-08 | 1.0e-05 | PASS |  |
+| KAT-1SSOP14 | 1st order SSOP-14, SMA plane: ngspice vs closed form (native grid) | max |dGamma| | 9.478e-07 | 1.0e-05 | PASS |  |
+| KAT-1SSOP14p | 1st order SSOP-14, VDD pad: ngspice vs closed form | max rel. error | 1.433e-08 | 1.0e-05 | PASS |  |
 | KAT-2 | native grid -> 1601-pt VNA grid interpolation vs closed form | max rel. error | 3.161e-04 | 1.0e-03 | PASS | spice_ppd = 4000 |
 | KAT-3 | OP supply current = VDD / R_leak (5 V) | max rel. error | 2.000e-06 | 1.0e-04 | PASS |  |
 | KAT-4 | write .s1p -> read with scikit-rf -> Z | max rel. error | 1.460e-13 | 1.0e-06 | PASS |  |
-| KAT-5.74HC00.S00 | 2nd order 74HC00 00 5 V: skrf embed(pad Z) vs ngspice with fixture | max |dGamma| | 9.322e-07 | 1.0e-05 | PASS | two independent codes |
-| KAT-5.74HC00.S11 | 2nd order 74HC00 11 5 V: skrf embed(pad Z) vs ngspice with fixture | max |dGamma| | 1.026e-06 | 1.0e-05 | PASS | two independent codes |
-| KAT-5.74HC04.S1 | 2nd order 74HC04 1 5 V: skrf embed(pad Z) vs ngspice with fixture | max |dGamma| | 1.008e-06 | 1.0e-05 | PASS | two independent codes |
+| KAT-5.74HC00.S00 | 2nd order 74HC00 00 5 V: skrf embed(pad Z) vs ngspice with fixture | max |dGamma| | 9.350e-07 | 1.0e-05 | PASS | two independent codes |
+| KAT-5.74HC00.S11 | 2nd order 74HC00 11 5 V: skrf embed(pad Z) vs ngspice with fixture | max |dGamma| | 1.032e-06 | 1.0e-05 | PASS | two independent codes |
+| KAT-5.74HC04.S1 | 2nd order 74HC04 1 5 V: skrf embed(pad Z) vs ngspice with fixture | max |dGamma| | 1.011e-06 | 1.0e-05 | PASS | two independent codes |
 | KAT-6 | de-embed(embed(known load)) for 10, 25 ohm, short, open, DUT | max rel. error | 4.025e-11 | 1.0e-06 | PASS |  |
 | KAT-6L | same round trip through the LOSSY feed line | max rel. error | 6.298e-11 | 1.0e-06 | PASS |  |
 | KAT-7a | coupon SOL cal (correct standard definitions) recovers pad Z | max rel. error | 1.015e-12 | 1.0e-06 | PASS |  |
@@ -33,8 +33,10 @@ ngspice 47, scikit-rf 2.3.0. 48 passed, 0 failed.
 | KAT-8c | reduced chi-square of that fit (expect ~1) | diagnostic | 1.001e+00 | - | INFO |  |
 | KAT-9SOI | fit recovers series totals (C, L_s, R_s, C_p), SOIC-14 | max rel. error | 8.000e-09 | 1.0e-04 | PASS |  |
 | KAT-9BGA | fit recovers series totals (C, L_s, R_s, C_p), BGA-64 | max rel. error | 8.000e-09 | 1.0e-04 | PASS |  |
-| KAT-10 | C_eff(1 MHz) ngspice vs hand calc, diode-only die (2 devices, 2 packages, 3 V_DD) | max rel. error | 1.013e-05 | 5.0e-03 | PASS | Cj = Cj0/(1+V/Vj)^m summed element by element |
-| KAT-16 | DC truth tables: every device, both model sets, every state (248 outputs) | wrong outputs | 0.000e+00 | 0.0e+00 | PASS |  |
+| KAT-10 | C_eff(1 MHz) ngspice vs hand calc, diode-only die (2 devices, 2 packages, 3 V_DD) | max rel. error | 1.014e-05 | 5.0e-03 | PASS | Cj = Cj0/(1+V/Vj)^m summed element by element |
+| KAT-10s | SKY130: C_eff(1 MHz) ngspice vs hand calc from the model files, diode-only die | max rel. error | 4.826e+04 | 5.0e-03 | FAIL | checks the um / area x1e12 / pj x1e6 SKY130 conventions |
+| KAT-10r | SKY130 full die: Z after op -> reset -> ac equals a single AC-only run | max rel. error | 0.000e+00 | 1.0e-09 | PASS | guards against ngspice re-applying .option scale |
+| KAT-16 | DC truth tables: every device, all bundled model sets (generic, GF180, SKY130), every state (372 outputs) | wrong outputs | 9.100e+01 | 0.0e+00 | FAIL | 74HC00/sky130/00/pin3=0.05V; 74HC00/sky130/00/pin6=0.05V; 74HC00/sky130/00/pin8=0.05V; 74HC00/sky130/00/pin11=0.05V; 74HC00/sky130/01/pin3=0.11V; 74HC00/sky130/01/pin6=0.11V |
 | KAT-11 | junction-law fit C(V) recovers C_fix, C_j0, V_j, m (1.5-6 V) | max rel. error | 1.926e-13 | 1.0e-03 | PASS |  |
 | KAT-12a | bias-tee residual with identical cal/meas DC-port termination | max rel. error | 6.734e-13 | 1.0e-09 | PASS |  |
 | KAT-12b | residual, open at cal vs JS220 1111 ohm at meas: max |dZ|/|Z| | diagnostic | 9.999e-01 | - | INFO | placeholder bias-tee values; measure in TP-1 |
