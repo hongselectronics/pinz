@@ -62,7 +62,7 @@ repository) had three faults:
 
 ## Known-answer tests in detail
 
-`python -m pinz kat` (or `pytest`) runs 50 checks and 5 diagnostics in about
+`python -m pinz kat` (or `pytest`) runs 51 checks and 5 diagnostics in about
 10 s and writes `kat_report.md`/`.csv`. `pytest` adds offscreen GUI tests.
 They cover:
 
@@ -280,6 +280,9 @@ Source tags: **ASSUMED** = engineering estimate with no document behind it;
 | `sup_r_meas` | 1111 | ohm | biastee | DOC:JS220 datasheet (via Test_Plan 5.4) | TP-1 | JS220 18 uA range shunt (1111 ohm) + ADP5470 output |
 | `sup_l_meas` | 3e-07 | H | biastee | ASSUMED | TP-1 | supply leads |
 | `cable_td` | 0 | s | biastee | ASSUMED | - | bias tee -> reference plane cable delay; 0 = lumped at the plane (first pass) |
+
+> **Superseded in 0.4.0:** DIP-14, SSOP-14, QFN-16 and BGA-64 now come from AN-1205
+> (see [Parameters](parameters.md) and the CHANGELOG). The table below is the v0.1 library.
 
 **Package library** (`pinz/packages.py`, all TYPICAL). Values are interpolated
 between side centre and corner by (distance from centre)². For N same-net

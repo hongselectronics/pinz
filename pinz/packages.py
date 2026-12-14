@@ -122,20 +122,65 @@ def _pinkey(k):
 
 
 n_, p_ = 1e-9, 1e-12
+# ---------------------------------------------------------------- AN-1205 --
+# National Semiconductor / TI, "AN-1205 Electrical Performance of Packages", SNOA405A, 2004.
+# Lead-frame and substrate R, L, C exclude bond wires (Tables 2 and 4); bond-wire inductance
+# by length is Table 7; wire R at 1 GHz is 0.1 ohm/mm; wire C is negligible. R values are AC
+# resistance at 1 GHz, which AN-1205 Table 1 gives as the lumped R above 500 kHz (lead frames).
+# PC-board plane 0.5 mm below the seating plane. KAT-27 checks this transcription.
+AN1205_LEADS = {       # package: (corner R ohm, L nH, C pF), (center R, L, C), body, leads
+    "MDIP-14": ((0.15, 7.0, 0.65), (0.05, 3.0, 0.25), "19 x 6.35 mm"),
+    "SSOP-28": ((0.30, 2.9, 0.20), (0.25, 1.3, 0.08), "5.3 x 10.2 mm"),
+    "LLP": ((0.001, 0.008, 0.03), (0.001, 0.008, 0.03), "all sizes"),
+    "FBGA-81": ((0.075, 1.5, 0.06), (0.025, 0.4, 0.04), "9 x 9 mm; Table 4 range, high end -> corner"),
+}
+AN1205_WIRE_MM = (0.5, 1.0, 2.0, 3.0, 4.0, 5.0)
+AN1205_WIRE_L_NH = {   # Table 7: "csp" for CSPs and LLPs, "lead" (effective, incl. coupling to the lead) otherwise
+    "csp": (0.32, 0.78, 1.83, 2.99, 4.22, 5.50),
+    "lead": (0.45, 1.09, 2.57, 4.19, 5.91, 7.70),
+}
+
+
+def an1205_wire(mm, kind="lead"):
+    """Bond wire of length mm (0.5-5 mm, linear between the Table 7 rows): RLC with
+    R = 0.1 ohm/mm (1 GHz) and C = 0."""
+    if not AN1205_WIRE_MM[0] <= mm <= AN1205_WIRE_MM[-1]:
+        raise ValueError("AN-1205 Table 7 covers 0.5-5 mm wires")
+    import numpy as np
+    return RLC(0.1 * mm, float(np.interp(mm, AN1205_WIRE_MM, AN1205_WIRE_L_NH[kind])) * n_, 0.0)
+
+
+def an1205_pin(row, where, wire_mm, kind="lead", scale_to_center=None):
+    """Lead (AN-1205 row, 'corner' or 'center') plus a bond wire. scale_to_center=x moves a
+    corner value toward the center value by the factor x (for a shorter body than the row's)."""
+    corner, center, _ = AN1205_LEADS[row]
+    v = corner if where == "corner" else center
+    if scale_to_center is not None and where == "corner":
+        v = tuple(c0 + (c1 - c0) * scale_to_center for c0, c1 in zip(center, corner))
+    w = an1205_wire(wire_mm, kind)
+    return RLC(v[0] + w.r, v[1] * n_ + w.l, v[2] * p_)
+
+
 LIBRARY = {
-    "DIP-14": Package("DIP-14", "dual", 14, RLC(0.04, 3.0 * n_, 0.6 * p_), RLC(0.06, 6.0 * n_, 1.0 * p_),
-                      note="through-hole; long corner leads"),
+    "DIP-14": Package("DIP-14", "dual", 14, an1205_pin("MDIP-14", "center", 2.0), an1205_pin("MDIP-14", "corner", 2.0),
+                      source="DOC:AN-1205",
+                      note="through-hole, 19 x 6.35 mm; AN-1205 MDIP-14 lead + 2.0 mm bond wire (wire length "
+                           "ASSUMED); R is AC at 1 GHz"),
     "SOIC-14": Package("SOIC-14", "dual", 14, RLC(0.05, 1.8 * n_, 0.35 * p_), RLC(0.07, 3.0 * n_, 0.40 * p_),
-                       note="1.27 mm pitch, 8.65 x 3.9 mm body"),
+                       note="1.27 mm pitch, 8.65 x 3.9 mm body; no AN-1205 row: use the vendor IBIS [Pin] data"),
     "TSSOP-14": Package("TSSOP-14", "dual", 14, RLC(0.06, 1.2 * n_, 0.25 * p_), RLC(0.08, 2.0 * n_, 0.30 * p_),
-                        note="0.65 mm pitch"),
+                        note="0.65 mm pitch; no AN-1205 row: use the vendor IBIS [Pin] data"),
     "SOT-23-5": Package("SOT-23-5", "sot", 5, RLC(0.05, 1.2 * n_, 0.25 * p_), RLC(0.05, 1.2 * n_, 0.25 * p_),
-                        note="single-gate logic (74LVC1G)"),
-    "QFN-16": Package("QFN-16", "quad", 16, RLC(0.04, 0.6 * n_, 0.15 * p_), RLC(0.05, 0.8 * n_, 0.18 * p_),
-                      epad=RLC(0.005, 0.1 * n_, 0.0), note="3 x 3 mm; exposed pad tied to VSS"),
-    "BGA-64": Package("BGA-64", "array", 64, RLC(0.08, 1.0 * n_, 0.40 * p_), RLC(0.08, 1.0 * n_, 0.40 * p_),
-                      k_mutual=0.3, n_supply=4,
-                      note="wire-bond BGA, 0.8 mm pitch; several VDD/VSS balls in parallel"),
+                        note="single-gate logic (74LVC1G); AN-1205's SC-70 row is a smaller package"),
+    "QFN-16": Package("QFN-16", "quad", 16, an1205_pin("LLP", "center", 0.75, "csp"),
+                      an1205_pin("LLP", "corner", 0.75, "csp"),
+                      epad=RLC(0.005, 0.1 * n_, 0.0), source="DOC:AN-1205",
+                      note="3 x 3 mm; exposed pad tied to VSS; AN-1205 LLP lead + 0.75 mm bond wire (CSP/LLP "
+                           "column; wire length ASSUMED)"),
+    "BGA-64": Package("BGA-64", "array", 64, an1205_pin("FBGA-81", "center", 1.0), an1205_pin("FBGA-81", "corner", 1.0),
+                      k_mutual=0.3, n_supply=4, source="DOC:AN-1205",
+                      note="wire-bond BGA, 0.8 mm pitch; several VDD/VSS balls in parallel; AN-1205 FBGA-81 "
+                           "(9 x 9 mm) range + 1.0 mm bond wire (ASSUMED); k between supply balls ASSUMED"),
 }
 
 

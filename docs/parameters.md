@@ -81,13 +81,13 @@ replace it. *Range* is the plausibility range used for the orange highlight in t
 
 | Package | Layout | Pins | Centre pin R / L / C | Corner pin R / L / C | k | Note |
 |---|---|---|---|---|---|---|
-| DIP-14 | dual | 14 | 40 mohm / 3 nH / 600 fF | 60 mohm / 6 nH / 1 pF | 0 | through-hole; long corner leads |
-| SOIC-14 | dual | 14 | 50 mohm / 1.8 nH / 350 fF | 70 mohm / 3 nH / 400 fF | 0 | 1.27 mm pitch, 8.65 x 3.9 mm body |
-| TSSOP-14 | dual | 14 | 60 mohm / 1.2 nH / 250 fF | 80 mohm / 2 nH / 300 fF | 0 | 0.65 mm pitch |
-| SOT-23-5 | sot | 5 | 50 mohm / 1.2 nH / 250 fF | 50 mohm / 1.2 nH / 250 fF | 0 | single-gate logic (74LVC1G) |
-| QFN-16 | quad | 16 | 40 mohm / 600 pH / 150 fF | 50 mohm / 800 pH / 180 fF | 0 | 3 x 3 mm; exposed pad tied to VSS |
-| BGA-64 | array | 64 | 80 mohm / 1 nH / 400 fF | 80 mohm / 1 nH / 400 fF | 0.3 | wire-bond BGA, 0.8 mm pitch; several VDD/VSS balls in parallel |
-| SSOP-14 | dual | 14 | 60 mohm / 1.3 nH / 280 fF | 80 mohm / 2.2 nH / 330 fF | 0 | 0.65 mm pitch, 6.2 x 5.3 mm body |
+| DIP-14 | dual | 14 | 250 mohm / 5.57 nH / 250 fF | 350 mohm / 9.57 nH / 650 fF | 0 | through-hole, 19 x 6.35 mm; AN-1205 MDIP-14 lead + 2.0 mm bond wire (wire length ASSUMED); R is AC at 1 GHz |
+| SOIC-14 | dual | 14 | 50 mohm / 1.8 nH / 350 fF | 70 mohm / 3 nH / 400 fF | 0 | 1.27 mm pitch, 8.65 x 3.9 mm body; no AN-1205 row: use the vendor IBIS [Pin] data |
+| TSSOP-14 | dual | 14 | 60 mohm / 1.2 nH / 250 fF | 80 mohm / 2 nH / 300 fF | 0 | 0.65 mm pitch; no AN-1205 row: use the vendor IBIS [Pin] data |
+| SOT-23-5 | sot | 5 | 50 mohm / 1.2 nH / 250 fF | 50 mohm / 1.2 nH / 250 fF | 0 | single-gate logic (74LVC1G); AN-1205's SC-70 row is a smaller package |
+| QFN-16 | quad | 16 | 76 mohm / 558 pH / 30 fF | 76 mohm / 558 pH / 30 fF | 0 | 3 x 3 mm; exposed pad tied to VSS; AN-1205 LLP lead + 0.75 mm bond wire (CSP/LLP column; wire length ASSUMED) |
+| BGA-64 | array | 64 | 125 mohm / 1.49 nH / 40 fF | 175 mohm / 2.59 nH / 60 fF | 0.3 | wire-bond BGA, 0.8 mm pitch; several VDD/VSS balls in parallel; AN-1205 FBGA-81 (9 x 9 mm) range + 1.0 mm bond wire (ASSUMED); k between supply balls ASSUMED |
+| SSOP-14 | dual | 14 | 350 mohm / 2.39 nH / 80 fF | 380 mohm / 3.36 nH / 150 fF | 0 | 0.65 mm pitch, 6.2 x 5.3 mm body; AN-1205 SSOP-28 + 1.0 mm bond wire, corner scaled to the shorter body |
 
 ## Devices
 

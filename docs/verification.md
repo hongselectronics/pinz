@@ -19,7 +19,8 @@ scikit-rf, truth tables, and synthetic data with known parameters. Examples:
 - custom models reproduce the built-in GF180 results (KAT-17);
 - file-name parsing, device-level statistics, Γ-domain averaging, comparison,
   verification gate, batch fit and Monte Carlo (KAT-18–23);
-- S5085 and LibreVNA drivers against scripted SCPI servers, and the acquisition → file → parser loop (KAT-24–26).
+- S5085 and LibreVNA drivers against scripted SCPI servers, and the acquisition → file → parser loop (KAT-24–26);
+- package values transcribed from AN-1205: its bond-wire table and lead + wire sums (KAT-27).
 
 `pytest` also runs offscreen GUI tests when PySide6 is installed. Checks that
 need ngspice are skipped when it is missing.

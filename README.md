@@ -25,10 +25,10 @@ DIP leads pull the series resonance down. The grey band is a Monte Carlo spread 
 the assumed parameter tolerances; the marker sits on the 404 MHz resonance. SIMULATED.</sub>
 
 > [!IMPORTANT]
-> **Research software, version 0.3.0.** The model parameters are engineering
+> **Research software, version 0.4.0.** The model parameters are engineering
 > assumptions (each is labelled with its source and the measurement that
 > should calibrate it), and **no result has been compared with a measurement
-> yet.** The 50 known-answer tests show that the code computes what it claims
+> yet.** The 51 known-answer tests show that the code computes what it claims
 > to. They do not show that the default values describe any real part.
 
 ## Features
@@ -44,8 +44,9 @@ the assumed parameter tolerances; the marker sits on the 404 MHz resonance. SIMU
   GF180MCU 6 V and SkyWater SKY130 5 V devices), or your own SPICE models.
   Add devices as YAML files.
 - **Packages.** DIP, SOIC, SSOP, TSSOP, SOT-23, QFN with exposed pad and
-  wire-bond BGA, with per-pin R/L/C. Edit any pin or import them from a vendor
-  IBIS file.
+  wire-bond BGA, with per-pin R/L/C. DIP, SSOP, QFN and BGA values come from
+  TI/National's package application note AN-1205 [3] plus its bond-wire table.
+  Edit any pin, or import them from a vendor IBIS file.
 - **Measured data.** Group many `.s1p` files, show device-level means and
   spread, compare two groups against the measurement uncertainty, batch-fit
   the 1st-order model with confidence intervals, de-embed with the fixture
@@ -132,7 +133,7 @@ Details: [Models](docs/models.md), [Parameters](docs/parameters.md).
 
 ## How it is checked
 
-`pinz kat` (or `pytest`) runs 50 known-answer checks in about 20 seconds. Each
+`pinz kat` (or `pytest`) runs 51 known-answer checks in about 20 seconds. Each
 compares pinz against an independent answer:
 
 - ngspice against closed forms for every package;
@@ -181,6 +182,10 @@ These are hypotheses to test with measurements. The full analysis is in the
   (SKY130). SKY130 runs stop at 5.5 V and GF180 runs at 6.6 V.
 - Pin maps for QFN and BGA versions of the logic parts are illustrative, and
   are marked as such in every output.
+- SOIC-14 (the default package), TSSOP-14 and SOT-23-5 still use TYPICAL pin
+  values: AN-1205 has no matching row. Beside the AN-1205-based SSOP-14 they
+  look optimistic. Import the vendor's IBIS file (*File > Import IBIS*) for the
+  part you measure.
 
 ## Documentation
 
@@ -236,5 +241,8 @@ The author's line-by-line review is in progress.
 2. K. Iokibe, T. Amano, K. Okamoto, Y. Toyota, T. Watanabe, "Improvement of
    linear equivalent circuit model to identify simultaneous switching noise
    current in cryptographic integrated circuits."
+3. National Semiconductor / Texas Instruments, "AN-1205 Electrical Performance
+   of Packages," application report SNOA405A, May 2004.
+   [ti.com/lit/an/snoa405a](https://www.ti.com/lit/an/snoa405a/snoa405a.pdf)
 
 The full reference list is in the [research notes](docs/research-notes.md#references).

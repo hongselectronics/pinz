@@ -6,7 +6,8 @@ changing code. pinz reads, in order:
 1. `pinz/data/library/{devices,packages,families}/*.yaml` (shipped);
 2. the user library: `$PINZ_LIBRARY`, else `~/.pinz/library/{devices,packages,families}/`.
 
-A later file with the same `name` replaces an earlier one. A file that fails to load is
+A later file with the same `name` replaces an earlier one. Give each value's origin in
+`source` and in comments (see the shipped `SSOP-14.yaml`). A file that fails to load is
 reported in the log and skipped. Numbers may use engineering notation (`1.3n`, `0.28p`).
 *Library > Save current device/package as YAML* writes a template; edit it, then
 *Library > Reload*.
@@ -54,12 +55,12 @@ A new device therefore gets the same check the next time `pinz kat` runs.
 name: SSOP-14
 layout: dual                 # dual (DIP/SO), quad (QFN), array (BGA), sot
 n_pins: 14
-center: {r: 0.06, l: 1.3n, c: 0.28p}    # pin nearest the side centre
-corner: {r: 0.08, l: 2.2n, c: 0.33p}    # corner pin; others interpolated
+center: {r: 0.35, l: 2.39n, c: 0.08p}   # pin nearest the side centre
+corner: {r: 0.38, l: 3.36n, c: 0.15p}   # corner pin; others interpolated
 k_mutual: 0                  # coupling between same-net pins
 epad: {r: 0.01, l: 0.1n, c: 0.5p}       # optional exposed pad (to VSS)
 n_supply: 1                  # BGA: number of VDD (and VSS) balls
-source: TYPICAL
+source: DERIVED:AN-1205       # TYPICAL, DOC:<document>, DERIVED:<document>, ASSUMED
 note: 0.65 mm pitch, 6.2 x 5.3 mm body
 ```
 

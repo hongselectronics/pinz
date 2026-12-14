@@ -2,6 +2,20 @@
 
 All outputs remain SIMULATED with assumed parameters until TP-1/TP-2 data calibrate them.
 
+## 0.4.0 (2026-12-14)
+
+### Changed
+- **Package values from AN-1205** (National/TI SNOA405A, 2004), each pin = lead (Table 2 or 4) + bond wire
+  (Table 7, wire length ASSUMED and stated); R is the AC value at 1 GHz:
+  - DIP-14: MDIP-14 row + 2.0 mm wire. Corner L 6.0 -> 9.6 nH, R 0.06 -> 0.35 ohm, C 1.0 -> 0.65 pF.
+    For a 74HC00 the 1st-order resonance moves 318 -> 263 MHz and |Z| there 2.1 -> 2.7 ohm.
+  - QFN-16: LLP row + 0.75 mm wire (CSP/LLP column); BGA-64: FBGA-81 range + 1.0 mm wire.
+  - SSOP-14: SSOP-28 row, corner scaled to the shorter 14-lead body (pinz's estimate, labelled
+    DERIVED) + 1.0 mm wire.
+  - SOIC-14, TSSOP-14, SOT-23-5 unchanged (TYPICAL; no AN-1205 row).
+- `packages.an1205_wire()` and `an1205_pin()` build pins from the tables; KAT-27 checks the
+  transcription (51 checks).
+
 ## 0.3.0 (2026-12-13)
 
 ### Added

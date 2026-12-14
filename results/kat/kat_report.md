@@ -1,23 +1,23 @@
 # Known-answer tests
 
-ngspice 47, scikit-rf 2.3.0. 50 passed, 0 failed.
+ngspice 47, scikit-rf 2.3.0. 51 passed, 0 failed.
 
 | test | what | metric | value | tolerance | result | note |
 |---|---|---|---|---|---|---|
-| KAT-1DIP14 | 1st order DIP-14, SMA plane: ngspice vs closed form (native grid) | max |dGamma| | 1.049e-06 | 1.0e-05 | PASS |  |
-| KAT-1DIP14p | 1st order DIP-14, VDD pad: ngspice vs closed form | max rel. error | 3.323e-07 | 1.0e-05 | PASS |  |
+| KAT-1DIP14 | 1st order DIP-14, SMA plane: ngspice vs closed form (native grid) | max |dGamma| | 1.029e-06 | 1.0e-05 | PASS |  |
+| KAT-1DIP14p | 1st order DIP-14, VDD pad: ngspice vs closed form | max rel. error | 4.451e-07 | 1.0e-05 | PASS |  |
 | KAT-1SOIC14 | 1st order SOIC-14, SMA plane: ngspice vs closed form (native grid) | max |dGamma| | 9.673e-07 | 1.0e-05 | PASS |  |
 | KAT-1SOIC14p | 1st order SOIC-14, VDD pad: ngspice vs closed form | max rel. error | 2.930e-08 | 1.0e-05 | PASS |  |
 | KAT-1TSSOP14 | 1st order TSSOP-14, SMA plane: ngspice vs closed form (native grid) | max |dGamma| | 9.433e-07 | 1.0e-05 | PASS |  |
 | KAT-1TSSOP14p | 1st order TSSOP-14, VDD pad: ngspice vs closed form | max rel. error | 1.338e-08 | 1.0e-05 | PASS |  |
 | KAT-1SOT235 | 1st order SOT-23-5, SMA plane: ngspice vs closed form (native grid) | max |dGamma| | 9.266e-07 | 1.0e-05 | PASS |  |
 | KAT-1SOT235p | 1st order SOT-23-5, VDD pad: ngspice vs closed form | max rel. error | 1.571e-08 | 1.0e-05 | PASS |  |
-| KAT-1QFN16 | 1st order QFN-16, SMA plane: ngspice vs closed form (native grid) | max |dGamma| | 1.174e-06 | 1.0e-05 | PASS |  |
-| KAT-1QFN16p | 1st order QFN-16, VDD pad: ngspice vs closed form | max rel. error | 8.168e-07 | 1.0e-05 | PASS |  |
-| KAT-1BGA64 | 1st order BGA-64, SMA plane: ngspice vs closed form (native grid) | max |dGamma| | 7.556e-07 | 1.0e-05 | PASS |  |
-| KAT-1BGA64p | 1st order BGA-64, VDD pad: ngspice vs closed form | max rel. error | 4.454e-08 | 1.0e-05 | PASS |  |
-| KAT-1SSOP14 | 1st order SSOP-14, SMA plane: ngspice vs closed form (native grid) | max |dGamma| | 9.478e-07 | 1.0e-05 | PASS |  |
-| KAT-1SSOP14p | 1st order SSOP-14, VDD pad: ngspice vs closed form | max rel. error | 1.433e-08 | 1.0e-05 | PASS |  |
+| KAT-1QFN16 | 1st order QFN-16, SMA plane: ngspice vs closed form (native grid) | max |dGamma| | 9.490e-07 | 1.0e-05 | PASS |  |
+| KAT-1QFN16p | 1st order QFN-16, VDD pad: ngspice vs closed form | max rel. error | 3.432e-08 | 1.0e-05 | PASS |  |
+| KAT-1BGA64 | 1st order BGA-64, SMA plane: ngspice vs closed form (native grid) | max |dGamma| | 9.312e-07 | 1.0e-05 | PASS |  |
+| KAT-1BGA64p | 1st order BGA-64, VDD pad: ngspice vs closed form | max rel. error | 3.428e-08 | 1.0e-05 | PASS |  |
+| KAT-1SSOP14 | 1st order SSOP-14, SMA plane: ngspice vs closed form (native grid) | max |dGamma| | 9.566e-07 | 1.0e-05 | PASS |  |
+| KAT-1SSOP14p | 1st order SSOP-14, VDD pad: ngspice vs closed form | max rel. error | 1.688e-08 | 1.0e-05 | PASS |  |
 | KAT-2 | native grid -> 1601-pt VNA grid interpolation vs closed form | max rel. error | 3.161e-04 | 1.0e-03 | PASS | spice_ppd = 4000 |
 | KAT-3 | OP supply current = VDD / R_leak (5 V) | max rel. error | 2.000e-06 | 1.0e-04 | PASS |  |
 | KAT-4 | write .s1p -> read with scikit-rf -> Z | max rel. error | 1.460e-13 | 1.0e-06 | PASS |  |
@@ -44,6 +44,7 @@ ngspice 47, scikit-rf 2.3.0. 50 passed, 0 failed.
 | KAT-13b | shunt-through with fixture, both halves de-embedded | max rel. error | 2.399e-12 | 1.0e-06 | PASS |  |
 | KAT-15 | lossy feed line: pinz ABCD vs scikit-rf DefinedGammaZ0 line (S21) | max |dS21| | 4.965e-16 | 1.0e-09 | PASS |  |
 | KAT-15b | feed insertion loss at 1 GHz (dB), default tl_tand and tl_r_1ghz | diagnostic | 4.610e-02 | - | INFO | placeholder until the TP-1 through coupon |
+| KAT-27 | AN-1205 package data: Table 7 wire rows and DIP-14/QFN-16 lead+wire hand sums | max rel. error | 2.220e-16 | 1.0e-12 | PASS |  |
 | KAT-14 | IBIS [Pin]/[Package]/[Model] C_comp parser on a synthetic file | max rel. error | 1.905e-16 | 1.0e-12 | PASS |  |
 | KAT-17 | custom model folder (bundled GF180 declared as custom) == built-in GF180 | max rel. error | 0.000e+00 | 1.0e-12 | PASS |  |
 | KAT-18 | test-plan file-name parser (device, lot, state, V_DD, sweep, 3V3) | wrong fields | 0.000e+00 | 0.0e+00 | PASS |  |

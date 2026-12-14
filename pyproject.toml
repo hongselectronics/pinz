@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pinz"
-version = "0.3.0"
+version = "0.4.0"
 description = "Supply-pin (VDD-VSS) impedance models of CMOS ICs, from fixture and package to transistor level, with ngspice and scikit-rf"
 readme = "README.md"
 license = "MIT"

@@ -336,6 +336,24 @@ def run_all(out_dir=None, echo=print, include_spice=True):
     pkg, ibd = packages.package_from_ibis(ib)
     got = [pkg.pin(1).r, pkg.pin(1).l, pkg.pin(1).c, pkg.pin(7).l, pkg.pin(14).l, packages.input_c_comp(ibd)]
     exp = [81.2e-3, 2.36e-9, 0.53e-12, 2.5e-9, 3.1e-9, 3.5e-12]
+    # KAT-27: package values from AN-1205 (SNOA405A). Table 7 rows reproduced exactly, and the
+    # DIP-14 / QFN-16 pins equal hand sums of the printed lead (Table 2) and wire (Table 7) values.
+    t7 = {0.5: (0.32, 0.45), 1.0: (0.78, 1.09), 2.0: (1.83, 2.57), 3.0: (2.99, 4.19), 4.0: (4.22, 5.91),
+          5.0: (5.50, 7.70)}
+    err = 0.0
+    for mm, (l_csp, l_lead) in t7.items():
+        for kind, lv in (("csp", l_csp), ("lead", l_lead)):
+            w = packages.an1205_wire(mm, kind)
+            err = max(err, abs(w.l / (lv * 1e-9) - 1), abs(w.r - 0.1 * mm))
+    hand = {("DIP-14", "corner"): (0.15 + 0.2, (7.0 + 2.57) * 1e-9, 0.65e-12),
+            ("DIP-14", "center"): (0.05 + 0.2, (3.0 + 2.57) * 1e-9, 0.25e-12),
+            ("QFN-16", "corner"): (0.001 + 0.075, (0.008 + (0.32 + 0.78) / 2) * 1e-9, 0.03e-12)}
+    for (pk, where), (r_, l_, c_) in hand.items():
+        v = getattr(packages.LIBRARY[pk], where)
+        err = max(err, abs(v.r / r_ - 1), abs(v.l / l_ - 1), abs(v.c / c_ - 1))
+    R.check("KAT-27", "AN-1205 package data: Table 7 wire rows and DIP-14/QFN-16 lead+wire hand sums",
+            err, 1e-12)
+
     R.check("KAT-14", "IBIS [Pin]/[Package]/[Model] C_comp parser on a synthetic file", rel(got, exp), 1e-12)
 
     if include_spice:
