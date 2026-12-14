@@ -53,6 +53,7 @@ class PlotPanel(QtWidgets.QWidget):
         self.lay.addWidget(self.toolbar)
         self.lay.addWidget(self.canvas)
         self.theme, self.grid, self.minor = None, True, True
+        self.legend_pos = "bottom"
         self.mode = MODES[0]
         self.ax = []
         self.canvas.mpl_connect("button_press_event", self._click)
@@ -115,12 +116,46 @@ class PlotPanel(QtWidgets.QWidget):
                 self._grid(self.ax, t)
             if self.ax:
                 self.ax[0].set_title(title)
-                h, l_ = self.ax[0].get_legend_handles_labels()
-                if h:
-                    self.ax[0].legend(loc="upper left", bbox_to_anchor=(1.01, 1.0), borderaxespad=0)
+                self._legend()
             if len(self.ax) > 1:
                 self.fig.align_ylabels(self.ax)
         self.canvas.draw_idle()
+
+    LEGEND_POS = {"bottom": "Below the plot", "right": "Right of the plot", "inside": "Inside the plot",
+                  "off": "Hidden"}
+
+    def _legend(self):
+        """Legend placement (View > Legend). 'bottom' (default) puts one figure-level legend
+        under the frequency axis, as many columns as fit the width, so it costs a line or two
+        of height instead of a column of width. If it would take more than a quarter of the
+        height (many traces in a small pane), it goes inside the top panel instead."""
+        h, labels = [], []
+        for a in self.ax:          # every panel's labelled artists, each label once
+            for hh, ll in zip(*a.get_legend_handles_labels()):
+                if ll not in labels:
+                    h.append(hh)
+                    labels.append(ll)
+        pos = self.legend_pos
+        if not h or pos == "off":
+            return
+        if pos == "inside":
+            self.ax[0].legend(h, labels, loc="best", framealpha=0.85)
+        elif pos == "right":
+            self.ax[0].legend(h, labels, loc="upper left", bbox_to_anchor=(1.01, 1.0), borderaxespad=0)
+        else:
+            fs = self.RC["legend.fontsize"]
+            short = [x if len(x) <= 40 else x[:38] + "\u2026" for x in labels]
+            # entry width in points: ~0.55 em per character + handle and padding
+            w_pt = self.fig.get_figwidth() * 72 * 0.96
+            entry = max(len(x) for x in short) * 0.55 * fs + 34
+            ncols = int(max(1, min(len(short), w_pt // entry)))
+            rows = -(-len(short) // ncols)
+            if rows * (fs * 1.6) + 12 > 0.25 * self.fig.get_figheight() * 72:
+                # too tall to sit under the plot without squeezing it: keep the plot size
+                self.ax[0].legend(h, short, loc="best", framealpha=0.85)
+                return
+            self.fig.legend(h, short, loc="outside lower center", ncols=ncols, frameon=False,
+                            columnspacing=1.2, handlelength=1.8)
 
     def _kw(self, c):
         return dict(color=c.get("color"), ls=c.get("ls", "-"), lw=c.get("lw", 1.2), alpha=c.get("alpha", 1.0),

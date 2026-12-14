@@ -2,6 +2,16 @@
 
 All outputs remain SIMULATED with assumed parameters until TP-1/TP-2 data calibrate them.
 
+## 0.2.2 (2026-12-13)
+
+### Changed
+- Plot legend now sits below the plot by default, in as many columns as fit, so the plot uses the
+  full width. *View > Legend* chooses below / right / inside / hidden (remembered). If a long legend
+  would take more than a quarter of the height, it goes inside the top panel instead.
+- *Export figure* and the report now draw at a fixed print size (7.2 in page width, 300 dpi),
+  independent of the window size.
+- Requires matplotlib 3.7 or newer.
+
 ## 0.2.1 (2026-12-13)
 
 ### Fixed

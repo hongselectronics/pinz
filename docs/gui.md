@@ -57,7 +57,7 @@ the **VDD pad** (fixture de-embedded: with the model, or with on-board coupons f
 |---|---|
 | File | new / open / recent / save project, restore autosave, import IBIS, load .s1p, export Touchstone, export figure (white, print-ready), **export report** (HTML or PDF), output folder |
 | Edit | undo (Ctrl+Z), redo (Ctrl+Shift+Z or Ctrl+Y) for every parameter, pin, device and package change |
-| View | themes (System, Light, Dark, Solarized Light/Dark, Darcula), grid (Ctrl+G), minor grid |
+| View | themes (System, Light, Dark, Solarized Light/Dark, Darcula), grid (Ctrl+G), minor grid, legend position (below / right / inside / hidden) |
 | Measure | instruments, on-board coupons, verification standards, uncertainty file, batch fit, custom device models |
 | Library | open the user library folder, reload, save the current device or package as YAML |
 | Run | known-answer tests (F5), 1st order to files, 2nd-order sweep (F6), bias-tee study |
@@ -68,7 +68,8 @@ The project is autosaved every minute to `~/.pinz/autosave.json` when it has cha
 
 **Printing.** Themes change only the screen. *Export figure*, the toolbar's save
 button, the report and every figure written by the command line are drawn in
-the Light theme at 300 dpi on white.
+the Light theme at 300 dpi on white. Exported figures are always full page
+width (7.2 in), however large the window is.
 
 ## Dialogs
 

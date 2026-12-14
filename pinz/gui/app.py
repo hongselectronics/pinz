@@ -606,6 +606,17 @@ class MainWindow(QtWidgets.QMainWindow):
         self.act_minor.toggled.connect(self._grid_changed)
         v.addAction(self.act_grid)
         v.addAction(self.act_minor)
+        lm = v.addMenu("&Legend")
+        self.legend_group = QtGui.QActionGroup(self)
+        cur = self.settings.value("legend", "bottom")
+        cur = cur if cur in PlotPanel.LEGEND_POS else "bottom"
+        self.plot.legend_pos = cur
+        for key, label in PlotPanel.LEGEND_POS.items():
+            a = QtGui.QAction(label, self, checkable=True)
+            a.setChecked(key == cur)
+            a.triggered.connect(lambda _=False, k=key: self._legend_changed(k))
+            self.legend_group.addAction(a)
+            lm.addAction(a)
         ms = mb.addMenu("&Measure")
         act(ms, "&Instruments (S5085, LibreVNA, simulator)...", self.instruments)
         act(ms, "On-board &coupons...", self.coupons)
@@ -664,6 +675,11 @@ class MainWindow(QtWidgets.QMainWindow):
         QtCore.QTimer.singleShot(0, self.plot.rebuild_toolbar)
         if hasattr(self, "_redraw_timer"):          # not yet created during __init__
             self.schedule_redraw()
+
+    def _legend_changed(self, key):
+        self.plot.legend_pos = key
+        self.settings.setValue("legend", key)
+        self.schedule_redraw()
 
     def _grid_changed(self, *_):
         self.act_minor.setEnabled(self.act_grid.isChecked())
@@ -1385,16 +1401,24 @@ class MainWindow(QtWidgets.QMainWindow):
             self.save_print(path)
 
     def save_print(self, path):
-        """Save the current plot for print: white Light theme at 300 dpi, whatever
-        theme is on screen. The screen is redrawn in its own theme afterwards."""
+        """Save the current plot for print: white Light theme at 300 dpi and full page
+        width (7.2 in), whatever theme is on screen and however big the window is. The
+        screen is redrawn in its own theme and size afterwards."""
         screen = self.plot.theme
+        fig = self.plot.fig
+        size = fig.get_size_inches().copy()
+        # a fixed print size (full page width), independent of the window: the screen
+        # pane's size would otherwise decide the figure's width, layout and legend
+        h_in = {MODES[0]: 5.4, MODES[1]: 6.2, MODES[2]: 5.4, MODES[3]: 4.2, MODES[4]: 3.4}.get(self.plot.mode, 5.0)
         try:
             self.plot.theme = THEMES["light"]["plot"]
+            fig.set_size_inches(ps.PAGE_W, h_in, forward=False)
             self.redraw()
-            self.plot.fig.savefig(path, dpi=300, facecolor="white", edgecolor="white")
-            self.log(f"wrote {path} (white, print-ready)")
+            fig.savefig(path, dpi=300, facecolor="white", edgecolor="white")
+            self.log(f"wrote {path} (white, print-ready, {ps.PAGE_W:g} x {h_in:g} in)")
         finally:
             self.plot.theme = screen
+            fig.set_size_inches(*size, forward=False)
             self.redraw()
 
     def set_outdir(self):

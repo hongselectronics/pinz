@@ -11,7 +11,7 @@ authors:
   - family-names: Hong
     given-names: Jeremy
     affiliation: Wright State University
-version: 0.2.1
+version: 0.2.2
 date-released: "2026-12-13"
 license: MIT
 repository-code: "https://github.com/hongselectronics/pinz"

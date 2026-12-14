@@ -3,7 +3,7 @@ package to transistor level, with ngspice and scikit-rf.
 
 Initial pass by Jeremy Hong (Wright State University). MIT License.
 """
-__version__ = "0.2.1"
+__version__ = "0.2.2"
 
 from . import library as _library  # noqa: E402
 

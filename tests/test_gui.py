@@ -95,9 +95,31 @@ def test_print_export_is_white(win, tmp_path):
     w.apply_theme("darcula")
     p = tmp_path / "fig.png"
     w.save_print(str(p))
-    im = np.asarray(Image.open(p).convert("RGB"))
+    img = Image.open(p)
+    im = np.asarray(img.convert("RGB"))
     assert (im[5, 5] == 255).all()
+    # fixed print size: full page width (7.2 in at 300 dpi), whatever the window size
+    assert abs(img.size[0] - 2160) <= 30      # tight bounding box trims a few pixels
+    # the screen plot is back at its own size afterwards
+    c = w.plot.canvas
+    assert abs(c.get_renderer().width - c.width() * c.device_pixel_ratio) <= 1
     w.apply_theme("light")
+
+
+def test_legend_positions(win):
+    w, A = win
+    w._legend_changed("bottom")
+    w.redraw()
+    fig, ax0 = w.plot.fig, w.plot.ax[0]
+    assert fig.legends and ax0.get_legend() is None          # one figure legend under the plot
+    w._legend_changed("off")
+    w.redraw()
+    assert not w.plot.fig.legends and w.plot.ax[0].get_legend() is None
+    w._legend_changed("right")
+    w.redraw()
+    assert w.plot.ax[0].get_legend() is not None
+    assert w.settings.value("legend") == "right"
+    w._legend_changed("bottom")
 
 
 def test_hidpi_plot_fills_canvas(tmp_path):
